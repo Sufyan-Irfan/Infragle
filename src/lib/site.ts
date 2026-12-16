@@ -1,0 +1,114 @@
+export const site = {
+  name: "Infragle",
+  tagline: "We build software that moves business forward.",
+  description:
+    "Infragle is a full-stack product studio. We design and build websites, web apps and mobile apps for startups and growing businesses.",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@infragle.com",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+92 300 0000000",
+  whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "923000000000",
+  location: "Lahore, Pakistan — working worldwide",
+  socials: {
+    linkedin: "https://linkedin.com/company/infragle",
+    github: "https://github.com/infragle",
+    x: "https://x.com/infragle",
+    instagram: "https://instagram.com/infragle",
+  },
+} as const;
+
+export const services = [
+  {
+    slug: "web-development",
+    title: "Website Development",
+    description:
+      "Fast, beautiful marketing sites, landing pages and portfolios. Built to rank on Google and turn visitors into customers.",
+    points: ["Marketing sites", "Landing pages", "CMS integration", "SEO ready"],
+  },
+  {
+    slug: "web-apps",
+    title: "Web App Development",
+    description:
+      "Custom SaaS products, dashboards and internal tools. Clean architecture, secure auth and smooth real-time experiences.",
+    points: ["SaaS platforms", "Admin dashboards", "REST & realtime APIs", "Role-based auth"],
+  },
+  {
+    slug: "mobile-apps",
+    title: "Mobile App Development",
+    description:
+      "Native-feel iOS and Android apps from one codebase. We handle design, build, testing and store release.",
+    points: ["iOS & Android", "React Native", "Push notifications", "Store launch"],
+  },
+  {
+    slug: "ui-ux",
+    title: "UI/UX Design",
+    description:
+      "Interfaces that feel simple and look sharp. Research, wireframes, prototypes and a reusable design system.",
+    points: ["Product design", "Wireframes & prototypes", "Design systems", "Brand identity"],
+  },
+  {
+    slug: "ecommerce",
+    title: "E-Commerce Solutions",
+    description:
+      "Online stores that load fast and sell well. Product catalogs, payments, shipping and analytics in one flow.",
+    points: ["Custom storefronts", "Payment gateways", "Inventory & orders", "Conversion optimization"],
+  },
+  {
+    slug: "cloud-devops",
+    title: "Cloud, APIs & Support",
+    description:
+      "Backends, integrations and infrastructure that stay up. We deploy, monitor, secure and improve your product.",
+    points: ["Backend & databases", "Third-party integrations", "Cloud deployment", "Maintenance & support"],
+  },
+] as const;
+
+export const processSteps = [
+  {
+    step: "01",
+    title: "Discover",
+    description:
+      "We listen. Goals, users, competitors and scope get clear before any code is written.",
+  },
+  {
+    step: "02",
+    title: "Design",
+    description:
+      "Wireframes become polished, clickable designs. You approve the look and feel early.",
+  },
+  {
+    step: "03",
+    title: "Build",
+    description:
+      "We ship in short sprints with weekly demos. Clean code, tests and clear communication.",
+  },
+  {
+    step: "04",
+    title: "Launch & Grow",
+    description:
+      "We deploy, monitor and optimize after launch. Your product keeps getting better.",
+  },
+] as const;
+
+export const techStack = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "Tailwind CSS",
+  "React Native",
+  "Flutter",
+  "Python",
+  "PostgreSQL",
+  "Supabase",
+  "AWS",
+  "Vercel",
+  "Docker",
+  "Figma",
+  "Stripe",
+  "Shopify",
+] as const;
+
+export const stats = [
+  { value: "40+", label: "Projects delivered" },
+  { value: "25+", label: "Happy clients" },
+  { value: "4.9", label: "Average rating" },
+  { value: "98%", label: "On-time delivery" },
+] as const;
