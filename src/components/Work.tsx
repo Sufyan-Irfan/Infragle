@@ -17,16 +17,17 @@ export default function Work({ projects }: { projects: Project[] }) {
     active === "All" ? projects : projects.filter((p) => p.category === active);
 
   return (
-    <section id="work" className="relative py-24 sm:py-32">
+    <section id="work" className="relative py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
             <SectionHeading
               align="left"
+              eyebrowStyle="bar"
               eyebrow="Selected work"
               title={
                 <>
-                  Products we are <span className="text-gradient">proud of</span>
+                  Products we are <span className="font-light italic text-gradient">proud of</span>
                 </>
               }
               description="A few projects that show how we think, design and build. Your product could be next."
@@ -53,7 +54,7 @@ export default function Work({ projects }: { projects: Project[] }) {
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p, i) => (
             <Reveal key={p.slug} delay={i * 60}>
               <article className="card-glow group flex h-full flex-col overflow-hidden rounded-2xl border border-white/8 bg-white/[0.035]">
@@ -107,13 +108,13 @@ export default function Work({ projects }: { projects: Project[] }) {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="font-display text-lg font-semibold text-white">{p.title}</h3>
-                      <p className="mt-0.5 text-xs text-slate-500">For {p.client}</p>
+                      <p className="mt-0.5 text-xs text-slate-400">For {p.client}</p>
                     </div>
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition group-hover:border-transparent group-hover:bg-gradient-to-r group-hover:from-indigo-500 group-hover:to-cyan-500 group-hover:text-white">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">{p.summary}</p>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{p.summary}</p>
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {p.tags.map((t) => (
                       <span

@@ -11,24 +11,25 @@ const avatarGradients = [
 
 export default function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   return (
-    <section id="reviews" className="relative py-24 sm:py-32">
+    <section id="reviews" className="relative py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="Client reviews"
+            eyebrowStyle="bar"
             title={
               <>
-                Trusted by founders and <span className="text-gradient">product teams</span>
+                Trusted by founders and <span className="italic text-cyan-300">product teams</span>
               </>
             }
             description="We care about the result, not just the deliverable. Here is what clients say."
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.id} delay={i * 90}>
-              <figure className="card-glow flex h-full flex-col rounded-2xl border border-white/8 bg-white/[0.035] p-7">
+              <figure className="card-glow flex h-full flex-col rounded-2xl border border-white/8 bg-white/[0.035] p-6 sm:p-7">
                 <div className="flex items-center justify-between">
                   <div className="flex gap-0.5">
                     {Array.from({ length: 5 }).map((_, s) => (
@@ -37,7 +38,7 @@ export default function Testimonials({ testimonials }: { testimonials: Testimoni
                   </div>
                   <Quote className="h-6 w-6 text-indigo-400/50" />
                 </div>
-                <blockquote className="mt-5 flex-1 text-[15px] leading-relaxed text-slate-300">
+                <blockquote className="mt-5 flex-1 text-[15px] leading-relaxed text-slate-200">
                   “{t.quote}”
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3 border-t border-white/8 pt-5">
@@ -54,7 +55,7 @@ export default function Testimonials({ testimonials }: { testimonials: Testimoni
                   </span>
                   <div>
                     <div className="text-sm font-semibold text-white">{t.name}</div>
-                    <div className="text-xs text-slate-500">{t.role}</div>
+                    <div className="text-xs text-slate-400">{t.role}</div>
                   </div>
                 </figcaption>
               </figure>

@@ -21,7 +21,7 @@ const budgets = ["Under $1k", "$1k – $5k", "$5k – $15k", "$15k+", "Not sure 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-indigo-400/60 focus:bg-white/[0.06] focus:ring-2 focus:ring-indigo-500/20";
+  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none transition focus:border-indigo-400/60 focus:bg-white/[0.06] focus:ring-2 focus:ring-indigo-500/20";
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
@@ -81,7 +81,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="contact" className="relative overflow-hidden py-16 sm:py-20">
       {/* Backdrop */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/25 to-transparent" />
@@ -92,17 +92,18 @@ export default function Contact() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
+            align="left"
             eyebrow="Let's talk"
             title={
               <>
-                Have an idea? <span className="text-gradient">Let&apos;s build it.</span>
+                Have an idea? <span className="font-light italic text-gradient">Let&apos;s build it.</span>
               </>
             }
             description="Tell us about your project. We will reply within one business day with next steps and a clear plan."
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
           {/* Left: info */}
           <Reveal className="flex flex-col gap-4">
             {contactCards.map((c) => {
@@ -113,7 +114,7 @@ export default function Contact() {
                     <Icon className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block text-xs text-slate-500">{c.label}</span>
+                    <span className="block text-xs text-slate-400">{c.label}</span>
                     <span className="mt-0.5 block text-sm font-medium break-all text-white">{c.value}</span>
                   </span>
                 </>
@@ -124,12 +125,12 @@ export default function Contact() {
                   href={c.href}
                   target={c.href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="glass flex items-center gap-4 rounded-2xl p-4 transition hover:border-white/20 hover:bg-white/[0.06]"
+                  className="glass flex min-w-0 items-center gap-4 rounded-2xl p-4 transition hover:border-white/20 hover:bg-white/[0.06]"
                 >
                   {inner}
                 </a>
               ) : (
-                <div key={c.label} className="glass flex items-center gap-4 rounded-2xl p-4">
+                <div key={c.label} className="glass flex min-w-0 items-center gap-4 rounded-2xl p-4">
                   {inner}
                 </div>
               );
@@ -139,7 +140,7 @@ export default function Contact() {
               <div className="flex items-center gap-2 text-sm font-semibold text-white">
                 <Clock className="h-4 w-4 text-cyan-300" /> Quick response, no pressure
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
                 Share as much or as little as you like. We will schedule a free
                 30-minute call to understand your goals and give honest advice.
               </p>
@@ -156,7 +157,7 @@ export default function Contact() {
 
           {/* Right: form */}
           <Reveal delay={100}>
-            <div className="glass relative overflow-hidden rounded-3xl p-6 sm:p-8">
+            <div className="glass relative min-w-0 overflow-hidden rounded-3xl p-5 sm:p-8">
               <div className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
 
               {status === "sent" ? (
@@ -165,7 +166,7 @@ export default function Contact() {
                     <CheckCircle2 className="h-8 w-8" />
                   </span>
                   <h3 className="font-display mt-5 text-2xl font-bold text-white">Message received!</h3>
-                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-400">
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-300">
                     Thank you for reaching out. Our team will review your message
                     and get back to you within one business day.
                   </p>
@@ -197,7 +198,7 @@ export default function Contact() {
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="company" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Company <span className="text-slate-500">(optional)</span>
+                        Company <span className="text-slate-400">(optional)</span>
                       </label>
                       <input id="company" name="company" maxLength={100} placeholder="Company or brand" className={inputClass} />
                     </div>
@@ -269,7 +270,7 @@ export default function Contact() {
                       </>
                     )}
                   </button>
-                  <p className="text-center text-[11px] text-slate-500">
+                  <p className="text-center text-[11px] text-slate-400">
                     Your details stay private. We never share them with third parties.
                   </p>
                 </form>

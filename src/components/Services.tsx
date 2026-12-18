@@ -33,22 +33,23 @@ const accents = [
 
 export default function Services() {
   return (
-    <section id="services" className="relative py-24 sm:py-32">
+    <section id="services" className="relative overflow-hidden py-16 sm:py-20">
       <div className="pointer-events-none absolute top-1/3 left-0 -z-10 h-[420px] w-[420px] rounded-full bg-indigo-700/10 blur-[120px]" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
+            align="left"
             eyebrow="What we do"
             title={
               <>
-                Everything you need to <span className="text-gradient">ship a great product</span>
+                Everything you need to <span className="font-light italic text-gradient">ship a great product</span>
               </>
             }
             description="From the first sketch to the final deploy, we cover the full product lifecycle under one roof."
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => {
             const Icon = iconMap[s.slug] ?? Globe;
             return (
@@ -60,11 +61,11 @@ export default function Services() {
                     >
                       <Icon className="h-6 w-6" />
                     </span>
-                    <ArrowUpRight className="h-5 w-5 text-slate-600 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                    <ArrowUpRight className="h-5 w-5 text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                   </div>
 
                   <h3 className="font-display mt-6 text-xl font-semibold text-white">{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">{s.description}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300">{s.description}</p>
 
                   <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2 pt-5 border-t border-white/8">
                     {s.points.map((p) => (

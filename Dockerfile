@@ -1,4 +1,5 @@
-# Single-container deploy: frontend + backend + SQLite database in one place.
+# Single-container deploy: frontend, backend and SQLite database in one place.
+# Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN to use hosted Turso instead of the local file.
 FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json* ./
@@ -25,7 +26,7 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/next.config.ts ./next.config.ts
 
-# Persist the SQLite database across container restarts.
+# Persist the local SQLite database across container restarts.
 VOLUME ["/app/data"]
 EXPOSE 3000
 

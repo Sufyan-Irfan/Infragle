@@ -43,12 +43,12 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/8 bg-[#04050a] pt-16 pb-8">
+    <footer className="relative border-t border-white/8 bg-[#04050a] pt-12 pb-8">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           <div>
             <Logo />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-300">
               A full-stack product studio building websites, web apps and mobile
               apps for ambitious teams around the world.
             </p>
@@ -73,7 +73,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5">
               {quickLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-sm text-slate-400 transition hover:text-white">
+                  <a href={l.href} className="text-sm text-slate-300 transition hover:text-white">
                     {l.label}
                   </a>
                 </li>
@@ -86,7 +86,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <a href="#services" className="text-sm text-slate-400 transition hover:text-white">
+                  <a href="#services" className="text-sm text-slate-300 transition hover:text-white">
                     {s.title}
                   </a>
                 </li>
@@ -96,7 +96,7 @@ export default function Footer() {
 
           <div>
             <h4 className="font-display text-sm font-semibold tracking-wide text-white">Start a project</h4>
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 text-sm leading-relaxed text-slate-300">
               Tell us what you want to build. We usually reply within one business day.
             </p>
             <a
@@ -117,7 +117,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/8 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/8 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>© {new Date().getFullYear()} Infragle. All rights reserved.</p>
           <p>Designed &amp; built with care by Infragle.</p>
         </div>
