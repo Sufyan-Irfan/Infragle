@@ -1,13 +1,14 @@
+import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import Logo from "./Logo";
 import { services, site } from "@/lib/site";
 
 const quickLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
-  { href: "#process", label: "Process" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/projects", label: "Projects" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/contact", label: "Contact" },
 ];
 
 function BrandIcon({ d, label }: { d: string; label: string }) {
@@ -47,7 +48,9 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           <div>
-            <Logo />
+            <Link href="/" aria-label="Infragle home" className="inline-block">
+              <Logo />
+            </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-300">
               A full-stack product studio building websites, web apps and mobile
               apps for ambitious teams around the world.
@@ -73,9 +76,9 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5">
               {quickLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-sm text-slate-300 transition hover:text-white">
+                  <Link href={l.href} className="text-sm text-slate-300 transition hover:text-white">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -86,9 +89,12 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <a href="#services" className="text-sm text-slate-300 transition hover:text-white">
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="text-sm text-slate-300 transition hover:text-white"
+                  >
                     {s.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -106,13 +112,13 @@ export default function Footer() {
               <Mail className="h-4 w-4 text-cyan-300" /> {site.email}
             </a>
             <div className="mt-5">
-              <a
-                href="#contact"
+              <Link
+                href="/contact"
                 className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
               >
                 Get a free quote
                 <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

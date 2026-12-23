@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { MessagesSquare, PenTool, Code2, Rocket } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { processSteps } from "@/lib/site";
+import { processNote, processSteps } from "@/lib/site";
 
 const icons = [MessagesSquare, PenTool, Code2, Rocket];
 
@@ -27,12 +28,12 @@ export default function Process() {
             />
           </Reveal>
           <Reveal delay={100}>
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/10"
             >
               Book a free call
-            </a>
+            </Link>
           </Reveal>
         </div>
 
@@ -60,6 +61,12 @@ export default function Process() {
             })}
           </div>
         </div>
+
+        <Reveal delay={120}>
+          <p className="mx-auto mt-10 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-4 text-center text-sm leading-relaxed text-slate-200 sm:text-[15px]">
+            {processNote}
+          </p>
+        </Reveal>
       </div>
     </section>
   );

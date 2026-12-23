@@ -6,7 +6,7 @@ export const site = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@infragle.com",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+92 300 0000000",
   whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "923000000000",
-  location: "Lahore, Pakistan — working worldwide",
+  location: "Karachi, Pakistan — working worldwide",
   socials: {
     linkedin: "https://linkedin.com/company/infragle",
     github: "https://github.com/infragle",
@@ -87,6 +87,9 @@ export const processSteps = [
   },
 ] as const;
 
+export const processNote =
+  "Fixed price agreed before we start. Demo checkpoints every week — you always see progress.";
+
 export const techCategories = [
   {
     title: "Languages & Frameworks",
@@ -151,8 +154,66 @@ export const techCategories = [
 ] as const;
 
 export const stats = [
-  { value: "40+", label: "Projects delivered" },
-  { value: "25+", label: "Happy clients" },
-  { value: "4.9", label: "Average rating" },
-  { value: "98%", label: "On-time delivery" },
+  { value: "4", label: "Products built" },
+  { value: "Fixed", label: "Price before start" },
+  { value: "1 day", label: "Reply time" },
+  { value: "UTC+5", label: "Pakistan time zone" },
+] as const;
+
+export const pricing = [
+  {
+    name: "Landing page",
+    price: "$300",
+    suffix: "",
+    note: "One focused page to launch or test an idea.",
+  },
+  {
+    name: "Business website",
+    price: "$600",
+    suffix: "",
+    note: "A complete site for your company and services.",
+  },
+  {
+    name: "AI voice agent",
+    price: "$1,000",
+    suffix: "",
+    note: "Automated calls with updates and alerts.",
+  },
+  {
+    name: "Custom web app, dashboard or booking system",
+    price: "$1,500",
+    suffix: "",
+    note: "Software built around the way your business works.",
+  },
+  {
+    name: "Care plan (maintenance & support)",
+    price: "$99",
+    suffix: "/month",
+    note: "Monthly updates, fixes and small changes after launch.",
+  },
+] as const;
+
+export const pricingNote = "Final fixed quote after a free 30-minute call.";
+
+export const faqs = [
+  {
+    q: "How much does a project cost?",
+    a: "Fixed quote after a free 30-minute call. Starting prices above.",
+  },
+  {
+    q: "How do payments work?",
+    a: "50% to start, 50% on delivery, via Payoneer or bank transfer. On Upwork/Fiverr, platform escrow.",
+  },
+  {
+    q: "What time zone do you work in?",
+    a: "Pakistan (UTC+5), with overlap for UK/EU mornings and US evenings. Replies within one business day.",
+  },
+  {
+    q: "Do you sign NDAs?",
+    a: "Yes, on request, before you share anything sensitive.",
+  },
+  {
+    q: "What if I need changes after launch?",
+    a: "The care plan covers updates, fixes and small changes monthly.",
+  },
 ] as const;

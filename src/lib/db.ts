@@ -14,6 +14,7 @@ export type Project = {
   gradient: string;
   metric: string;
   metricLabel: string;
+  image: string;
   sort: number;
 };
 
@@ -52,6 +53,7 @@ const SCHEMA = [
     gradient TEXT NOT NULL,
     metric TEXT NOT NULL,
     metricLabel TEXT NOT NULL,
+    image TEXT NOT NULL DEFAULT '',
     sort INTEGER NOT NULL DEFAULT 0
   )`,
   `CREATE TABLE IF NOT EXISTS testimonials (
@@ -93,6 +95,12 @@ async function init(db: Client) {
   for (const sql of SCHEMA) {
     await db.execute(sql);
   }
+  // Add the screenshot column to tables created before it existed.
+  try {
+    await db.execute("ALTER TABLE projects ADD COLUMN image TEXT NOT NULL DEFAULT ''");
+  } catch {
+    // Column already exists.
+  }
   await seed(db);
 }
 
@@ -103,89 +111,67 @@ async function seed(db: Client) {
   if (pHave === 0) {
     const projects = [
       {
-        slug: "nexora-analytics",
-        title: "Nexora Analytics",
-        client: "Nexora",
+        slug: "slovent",
+        title: "SLOVENT",
+        client: "SLOVENT",
         category: "Web App",
         summary:
-          "A SaaS analytics dashboard that turns raw sales data into clear, live insights for growing teams.",
-        tags: ["Next.js", "PostgreSQL", "Charts", "Auth"],
-        year: "2026",
+          "Space-booking marketplace in Karachi. Hourly booking for studios and venues, a host confirmation flow and an admin dashboard. Live product.",
+        tags: ["Hourly booking", "Host confirmation", "Admin dashboard", "Live"],
+        year: "",
         gradient: "from-indigo-500 via-violet-500 to-fuchsia-500",
-        metric: "3.2x",
-        metricLabel: "faster reporting",
+        metric: "Live",
+        metricLabel: "product",
+        image: "",
       },
       {
-        slug: "lumen-store",
-        title: "Lumen Store",
-        client: "Lumen Living",
-        category: "E-Commerce",
+        slug: "haalchaal",
+        title: "HaalChaal",
+        client: "HaalChaal",
+        category: "AI Product",
         summary:
-          "A headless storefront with instant search, smooth checkout and a 40% lift in mobile conversions.",
-        tags: ["Next.js", "Stripe", "CMS", "SEO"],
-        year: "2025",
+          "AI voice check-in calls for elderly parents, with updates and alerts to family abroad. Prototype built and demoed.",
+        tags: ["AI voice calls", "Family alerts", "Prototype"],
+        year: "",
         gradient: "from-cyan-400 via-sky-500 to-indigo-500",
-        metric: "+40%",
-        metricLabel: "mobile sales",
+        metric: "Prototype",
+        metricLabel: "demoed",
+        image: "",
       },
       {
-        slug: "trailmate",
-        title: "TrailMate",
-        client: "TrailMate",
-        category: "Mobile App",
-        summary:
-          "A travel companion app with offline maps, trip planning and community reviews for iOS and Android.",
-        tags: ["React Native", "Maps", "Offline", "Push"],
-        year: "2026",
-        gradient: "from-emerald-400 via-teal-500 to-cyan-500",
-        metric: "50k+",
-        metricLabel: "downloads",
-      },
-      {
-        slug: "orbit-crm",
-        title: "Orbit CRM",
-        client: "Orbit Consulting",
+        slug: "finventory",
+        title: "Finventory",
+        client: "Finventory",
         category: "Web App",
         summary:
-          "A sales pipeline and client portal that replaced five spreadsheets and cut admin work in half.",
-        tags: ["React", "Node.js", "Realtime", "Roles"],
-        year: "2025",
-        gradient: "from-orange-400 via-rose-500 to-pink-500",
-        metric: "-50%",
-        metricLabel: "admin hours",
+          "Multi-company accounting system with vouchers, ledgers, cash and bank, reports, role-based access and import/export. Deployed and in use.",
+        tags: ["Vouchers & ledgers", "Roles & access", "Import / export", "Reports"],
+        year: "",
+        gradient: "from-emerald-400 via-teal-500 to-cyan-500",
+        metric: "In use",
+        metricLabel: "deployed",
+        image: "/projects/finventory.jpg",
       },
       {
-        slug: "apex-studio",
-        title: "Apex Studio",
-        client: "Apex Architecture",
+        slug: "rmi-surfaces",
+        title: "RMI Surfaces",
+        client: "RMI Surfaces",
         category: "Website",
         summary:
-          "An award-worthy portfolio site for an architecture studio, with cinematic motion and easy editing.",
-        tags: ["Design", "Motion", "CMS", "Core Web Vitals"],
-        year: "2026",
+          "Website for a house construction and renovation company: services, product range such as tiles and materials, showroom hours and more. Fully responsive on every device.",
+        tags: ["Responsive", "Services", "Product range", "Showroom info"],
+        year: "",
         gradient: "from-amber-300 via-orange-500 to-rose-500",
-        metric: "99",
-        metricLabel: "Lighthouse score",
-      },
-      {
-        slug: "fundflow",
-        title: "FundFlow",
-        client: "FundFlow",
-        category: "Web App",
-        summary:
-          "A donation platform with recurring giving, transparent reporting and instant payout tracking.",
-        tags: ["SaaS", "Payments", "Dashboard", "Security"],
-        year: "2025",
-        gradient: "from-violet-500 via-purple-500 to-indigo-500",
-        metric: "$1.2M",
-        metricLabel: "raised for causes",
+        metric: "Live",
+        metricLabel: "website",
+        image: "/projects/rmi-surfaces.jpg",
       },
     ];
 
     await db.batch(
       projects.map((p, i) => ({
-        sql: `INSERT INTO projects (slug, title, client, category, summary, tags, year, gradient, metric, metricLabel, sort)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        sql: `INSERT INTO projects (slug, title, client, category, summary, tags, year, gradient, metric, metricLabel, image, sort)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         args: [
           p.slug,
           p.title,
@@ -197,6 +183,7 @@ async function seed(db: Client) {
           p.gradient,
           p.metric,
           p.metricLabel,
+          p.image,
           i,
         ],
       })),
@@ -206,36 +193,8 @@ async function seed(db: Client) {
 
   const testimonialCount = await db.execute("SELECT COUNT(*) AS n FROM testimonials");
   const tHave = Number(testimonialCount.rows[0]?.n ?? 0);
-
-  if (tHave === 0) {
-    const testimonials = [
-      {
-        quote:
-          "Infragle rebuilt our platform in six weeks. It is faster, cleaner and our customers noticed right away. Communication was excellent from day one.",
-        name: "Sarah Malik",
-        role: "Founder, Nexora",
-      },
-      {
-        quote:
-          "The team understood our brand better than we did. Our new store looks premium and mobile sales jumped within the first month.",
-        name: "Daniel Reyes",
-        role: "CEO, Lumen Living",
-      },
-      {
-        quote:
-          "Clear timelines, honest advice and a great product. They treated our app like their own and stayed after launch to help us grow.",
-        name: "Ayesha Khan",
-        role: "Product Lead, TrailMate",
-      },
-    ];
-    await db.batch(
-      testimonials.map((t, i) => ({
-        sql: "INSERT INTO testimonials (quote, name, role, sort) VALUES (?, ?, ?, ?)",
-        args: [t.quote, t.name, t.role, i],
-      })),
-      "write"
-    );
-  }
+  void tHave;
+  // Real client reviews are added later. No placeholder reviews are seeded.
 }
 
 function getDb(): Promise<Client> {
@@ -270,6 +229,7 @@ export async function getProjects(): Promise<Project[]> {
     gradient: r.gradient,
     metric: r.metric,
     metricLabel: r.metricLabel,
+    image: r.image ?? "",
     sort: Number(r.sort),
   }));
 }

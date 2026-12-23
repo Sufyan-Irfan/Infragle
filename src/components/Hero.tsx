@@ -1,4 +1,5 @@
-import { ArrowRight, CalendarCheck, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CalendarCheck, ShieldCheck, Sparkles } from "lucide-react";
 import { stats } from "@/lib/site";
 
 const codeLines: { indent: number; parts: [string, string][] }[] = [
@@ -47,19 +48,19 @@ export default function Hero() {
           </div>
 
           <div className="hero-in mt-6 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "190ms" }}>
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 px-6 py-3 text-[15px] font-semibold text-white shadow-[0_16px_40px_-12px_rgba(109,94,252,0.9)] transition hover:brightness-110 sm:text-base"
             >
               Start your project
               <ArrowRight className="h-4.5 w-4.5 transition group-hover:translate-x-1" />
-            </a>
-            <a
-              href="#work"
+            </Link>
+            <Link
+              href="/projects"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-[15px] font-semibold text-white backdrop-blur transition hover:border-white/25 hover:bg-white/10 sm:text-base"
             >
               See our work
-            </a>
+            </Link>
           </div>
 
           <div className="hero-in mt-7 flex flex-wrap items-center gap-x-7 gap-y-3" style={{ animationDelay: "250ms" }}>
@@ -118,18 +119,12 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating badge: Lighthouse (sits above the card, in the top-right space) */}
-            <div className="glass animate-float-slow absolute top-0 right-2 hidden items-center gap-3 rounded-2xl px-3.5 py-2.5 shadow-xl sm:flex">
-              <div className="relative grid h-10 w-10 place-items-center rounded-full">
-                <svg viewBox="0 0 36 36" className="h-10 w-10 -rotate-90">
-                  <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="3" />
-                  <circle cx="18" cy="18" r="15.5" fill="none" stroke="#34d399" strokeWidth="3" strokeDasharray="97.4" strokeDashoffset="1.5" strokeLinecap="round" />
-                </svg>
-                <span className="absolute text-[11px] font-bold text-white">99</span>
-              </div>
+            {/* Floating badge: fixed price (sits above the card, in the top-right space) */}
+            <div className="glass animate-float-slow absolute top-0 right-2 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-xl sm:flex">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-300" />
               <div>
-                <div className="text-xs font-semibold text-white">Performance</div>
-                <div className="text-[11px] text-slate-300">Core Web Vitals</div>
+                <div className="text-xs font-semibold text-white">Fixed price</div>
+                <div className="text-[11px] text-slate-300">Agreed before we start</div>
               </div>
             </div>
 
@@ -137,25 +132,17 @@ export default function Hero() {
             <div className="glass absolute bottom-0 left-2 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-xl sm:flex">
               <CalendarCheck className="h-5 w-5 shrink-0 text-cyan-300" />
               <div>
-                <div className="text-xs font-semibold text-white">On time</div>
-                <div className="text-[11px] text-slate-300">98% delivery</div>
+                <div className="text-xs font-semibold text-white">Weekly demos</div>
+                <div className="text-[11px] text-slate-300">You see progress</div>
               </div>
             </div>
 
-            {/* Floating badge: growth (bottom-right, below the card) */}
+            {/* Floating badge: care plan (bottom-right, below the card) */}
             <div className="glass animate-float-slower absolute right-2 bottom-0 hidden rounded-2xl px-3.5 py-2.5 shadow-xl sm:block">
-              <div className="text-[11px] text-slate-300">Conversion rate</div>
-              <div className="mt-0.5 flex items-end gap-2">
-                <span className="font-display text-lg leading-none font-bold text-white">+128%</span>
-                <span className="inline-flex gap-[3px]">
-                  {[8, 12, 9, 15, 20].map((h, i) => (
-                    <span
-                      key={i}
-                      className="w-1.5 rounded-sm bg-gradient-to-t from-indigo-500 to-cyan-400"
-                      style={{ height: `${h}px` }}
-                    />
-                  ))}
-                </span>
+              <div className="text-[11px] text-slate-300">Care plan</div>
+              <div className="mt-0.5">
+                <span className="font-display text-lg leading-none font-bold text-white">$99</span>
+                <span className="ml-1 text-[11px] text-slate-300">/month</span>
               </div>
             </div>
           </div>
