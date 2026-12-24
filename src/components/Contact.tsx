@@ -125,12 +125,12 @@ export default function Contact() {
                   href={c.href}
                   target={c.href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="glass flex min-w-0 items-center gap-4 rounded-2xl p-4 transition hover:border-white/20 hover:bg-white/[0.06]"
+                  className="card-spot flex min-w-0 items-center gap-4 rounded-2xl p-4"
                 >
                   {inner}
                 </a>
               ) : (
-                <div key={c.label} className="glass flex min-w-0 items-center gap-4 rounded-2xl p-4">
+                <div key={c.label} className="card-spot flex min-w-0 items-center gap-4 rounded-2xl p-4">
                   {inner}
                 </div>
               );
@@ -157,8 +157,10 @@ export default function Contact() {
 
           {/* Right: form */}
           <Reveal delay={100}>
-            <div className="glass relative min-w-0 overflow-hidden rounded-3xl p-5 sm:p-8">
+            <div className="glass relative min-w-0 overflow-hidden rounded-3xl p-5 pt-12 sm:p-8 sm:pt-12">
               <div className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
+              <div className="ribbon-stripes absolute inset-x-0 top-0 h-1.5" />
+              <span className="ribbon-tag absolute top-4 left-5">Free 30-minute call</span>
 
               {status === "sent" ? (
                 <div className="flex min-h-[420px] flex-col items-center justify-center text-center">

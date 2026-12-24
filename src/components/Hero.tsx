@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarCheck, MapPin, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { stats } from "@/lib/site";
 
 const codeLines: { indent: number; parts: [string, string][] }[] = [
@@ -13,29 +13,36 @@ const codeLines: { indent: number; parts: [string, string][] }[] = [
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-24 pb-10 sm:pt-28 sm:pb-12">
+    <section id="top" className="relative overflow-hidden pt-[7.5rem] pb-10 sm:pt-32 sm:pb-12">
       {/* Background layers */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid absolute inset-0" />
         <div className="animate-float-slow absolute -top-32 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-indigo-600/25 blur-[130px]" />
         <div className="animate-float-slower absolute top-24 -left-32 h-[360px] w-[360px] rounded-full bg-cyan-500/15 blur-[110px]" />
         <div className="animate-float-slow absolute top-48 -right-24 h-[380px] w-[380px] rounded-full bg-fuchsia-500/15 blur-[120px]" />
+        {/* Angled ribbon stripes */}
+        <div className="ribbon-stripes absolute top-40 -left-24 hidden h-28 w-[560px] rotate-[-18deg] opacity-60 lg:block" />
+        <div className="ribbon-stripes absolute -right-32 bottom-10 hidden h-24 w-[420px] rotate-[16deg] opacity-50 lg:block" />
       </div>
 
       <div className="mx-auto grid max-w-[1400px] items-center gap-8 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 xl:gap-14">
-        {/* Copy: visible immediately, only a small slide-in with no hidden start */}
+        {/* Copy */}
         <div className="min-w-0">
-          <div className="hero-in">
+          <div className="hero-in flex flex-wrap items-center gap-2">
             <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-slate-200 backdrop-blur sm:text-xs">
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
               <span className="truncate">Full-stack product studio · Available for new projects</span>
             </span>
+            <span className="ribbon-tag">
+              <Star className="h-3 w-3" /> Fixed price
+            </span>
           </div>
 
           <div className="hero-in" style={{ animationDelay: "70ms" }}>
-            <h1 className="font-display mt-4 text-[2.3rem] leading-[1.06] font-bold tracking-tight text-white sm:text-5xl lg:text-[3.3rem] xl:text-[3.9rem]">
+            <h1 className="font-display mt-4 text-[2.3rem] leading-[1.04] font-bold tracking-tight text-white sm:text-5xl lg:text-[3.3rem] xl:text-[3.9rem]">
               We build software that{" "}
-              <span className="text-gradient">moves your business</span> forward.
+              <span className="text-gradient">moves your business</span>{" "}
+              <span className="font-light italic">forward.</span>
             </h1>
           </div>
 
@@ -63,11 +70,19 @@ export default function Hero() {
             </Link>
           </div>
 
-          <div className="hero-in mt-7 flex flex-wrap items-center gap-x-7 gap-y-3" style={{ animationDelay: "250ms" }}>
+          <div className="hero-in mt-5 flex items-center gap-2 text-xs text-slate-300" style={{ animationDelay: "220ms" }}>
+            <MapPin className="h-3.5 w-3.5 text-cyan-300" />
+            Based in Karachi, Pakistan — working worldwide
+          </div>
+
+          <div className="hero-in mt-6 grid max-w-xl grid-cols-2 gap-2.5 sm:grid-cols-4" style={{ animationDelay: "250ms" }}>
             {stats.map((s) => (
-              <div key={s.label}>
-                <div className="font-display text-xl font-bold text-white sm:text-2xl">{s.value}</div>
-                <div className="text-xs text-slate-300">{s.label}</div>
+              <div
+                key={s.label}
+                className="rounded-2xl border border-white/8 bg-white/[0.035] px-3.5 py-2.5 backdrop-blur transition hover:border-white/20"
+              >
+                <div className="font-display text-lg font-bold text-white sm:text-xl">{s.value}</div>
+                <div className="mt-0.5 text-[11px] leading-snug text-slate-300">{s.label}</div>
               </div>
             ))}
           </div>
@@ -76,11 +91,16 @@ export default function Hero() {
         {/* Visual */}
         <div className="hero-in relative min-w-0" style={{ animationDelay: "120ms" }}>
           <div className="relative mx-auto w-full max-w-lg pt-0 pb-0 sm:max-w-xl sm:pt-16 sm:pb-16 lg:max-w-none">
-            {/* Glow behind window */}
-            <div className="absolute inset-x-0 top-16 bottom-16 rounded-[2rem] bg-gradient-to-tr from-indigo-600/30 via-transparent to-cyan-500/25 blur-2xl" />
+            {/* Rotating glow behind window */}
+            <div className="absolute inset-x-4 top-20 bottom-20 -z-10 overflow-hidden rounded-[2.5rem]">
+              <div className="animate-spin-slow absolute -inset-24 bg-[conic-gradient(from_0deg,rgba(109,94,252,0.75),transparent_28%,rgba(34,211,238,0.65),transparent_62%,rgba(244,114,182,0.5),transparent_85%,rgba(109,94,252,0.75))] opacity-50 blur-3xl" />
+            </div>
 
             {/* Code window */}
             <div className="glass relative overflow-hidden rounded-2xl shadow-2xl">
+              {/* Ribbon on top edge */}
+              <div className="ribbon-stripes absolute inset-x-0 top-0 h-1.5" />
+
               <div className="flex items-center gap-2 border-b border-white/10 px-3.5 py-3 sm:px-4">
                 <span className="h-3 w-3 rounded-full bg-rose-400/90" />
                 <span className="h-3 w-3 rounded-full bg-amber-400/90" />
@@ -119,7 +139,17 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating badge: fixed price (sits above the card, in the top-right space) */}
+            {/* Rotated ribbon strip over visual */}
+            <div className="pointer-events-none absolute -top-1 -left-4 hidden -rotate-6 lg:block">
+              <span className="ribbon-tag shadow-xl">Weekly demos</span>
+            </div>
+            <div className="pointer-events-none absolute top-28 -right-5 hidden rotate-6 xl:block">
+              <span className="ribbon-tag ribbon-pink shadow-xl">
+                Live in weeks
+              </span>
+            </div>
+
+            {/* Floating badge: fixed price */}
             <div className="glass animate-float-slow absolute top-0 right-2 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-xl sm:flex">
               <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-300" />
               <div>
@@ -128,7 +158,7 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating badge: delivery (bottom-left, below the card) */}
+            {/* Floating badge: delivery */}
             <div className="glass absolute bottom-0 left-2 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-xl sm:flex">
               <CalendarCheck className="h-5 w-5 shrink-0 text-cyan-300" />
               <div>
@@ -137,7 +167,7 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating badge: care plan (bottom-right, below the card) */}
+            {/* Floating badge: care plan */}
             <div className="glass animate-float-slower absolute right-2 bottom-0 hidden rounded-2xl px-3.5 py-2.5 shadow-xl sm:block">
               <div className="text-[11px] text-slate-300">Care plan</div>
               <div className="mt-0.5">

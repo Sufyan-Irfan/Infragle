@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import GithubIcon from "@/components/GithubIcon";
 import ProjectCard from "@/components/ProjectCard";
+import Marquee from "@/components/Marquee";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { getProjects } from "@/lib/db";
@@ -48,11 +49,12 @@ export default async function ProjectPage({ params }: Params) {
   return (
     <main>
       {/* Hero */}
-      <section className="relative overflow-hidden pt-28 pb-10 sm:pt-36 sm:pb-12">
+      <section className="relative overflow-hidden pt-[8.25rem] pb-10 sm:pt-40 sm:pb-12">
         <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="bg-grid absolute inset-0" />
           <div className="animate-float-slow absolute -top-40 left-1/3 h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-indigo-600/25 blur-[130px]" />
           <div className="animate-float-slower absolute top-16 -right-24 h-[320px] w-[320px] rounded-full bg-cyan-500/15 blur-[110px]" />
+          <div className="ribbon-stripes absolute top-40 -right-24 hidden h-24 w-[420px] rotate-[18deg] opacity-60 lg:block" />
         </div>
 
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -208,6 +210,10 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </section>
 
+      <div className="-rotate-1 pb-6">
+        <Marquee items={[project.category, ...project.tags, project.title]} dense reverse />
+      </div>
+
       {/* Details */}
       <section className="relative pb-16 sm:pb-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -273,7 +279,7 @@ export default async function ProjectPage({ params }: Params) {
             </div>
 
             {/* Sidebar */}
-            <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+            <aside className="space-y-5 lg:sticky lg:top-32 lg:self-start">
               <Reveal delay={100}>
                 <div className="glass rounded-2xl p-6">
                   <h3 className="font-display text-base font-semibold text-white">Project info</h3>

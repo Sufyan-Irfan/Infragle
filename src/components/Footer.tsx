@@ -45,7 +45,9 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="relative border-t border-white/8 bg-[#04050a] pt-12 pb-8">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="ribbon-stripes pointer-events-none absolute inset-x-0 top-0 h-1" />
+      <div className="pointer-events-none absolute -top-24 left-1/3 h-48 w-[460px] rounded-full bg-indigo-600/15 blur-[110px]" />
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           <div>
             <Link href="/" aria-label="Infragle home" className="inline-block">
@@ -123,7 +125,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/8 pt-6 text-xs text-slate-400 sm:flex-row">
+        <div aria-hidden className="pointer-events-none mt-10 overflow-hidden select-none">
+          <div className="text-outline font-display text-center text-[17vw] leading-[0.8] font-black tracking-tighter opacity-50">
+            INFRAGLE
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/8 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>© {new Date().getFullYear()} Infragle. All rights reserved.</p>
           <p>Designed &amp; built with care by Infragle.</p>
         </div>

@@ -115,8 +115,8 @@ export default function AboutPage() {
             <Reveal delay={100}>
               <div className="grid grid-cols-2 gap-4">
                 {stats.map((s) => (
-                  <div key={s.label} className="glass rounded-2xl p-5">
-                    <div className="font-display text-3xl font-bold text-white">{s.value}</div>
+                  <div key={s.label} className="card-spot rounded-2xl p-5">
+                    <div className="font-display text-3xl font-bold text-gradient">{s.value}</div>
                     <div className="mt-1 text-sm text-slate-300">{s.label}</div>
                   </div>
                 ))}
@@ -149,9 +149,15 @@ export default function AboutPage() {
               const Icon = v.icon;
               return (
                 <Reveal key={v.title} delay={i * 70} className="h-full">
-                  <article className="card-glow flex h-full flex-col rounded-2xl border border-white/8 bg-white/[0.035] p-6">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-indigo-500/25 to-cyan-500/10 text-indigo-300 ring-1 ring-white/10">
-                      <Icon className="h-5 w-5" />
+                  <article className="card-spot card-shine relative flex h-full flex-col rounded-3xl p-6">
+                    <span
+                      aria-hidden
+                      className="text-outline font-display pointer-events-none absolute top-4 right-4 text-[54px] leading-none font-black opacity-60 select-none"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500/30 to-cyan-500/10 text-indigo-200 ring-1 ring-white/10">
+                      <Icon className="h-6 w-6" />
                     </span>
                     <h3 className="font-display mt-5 text-lg font-semibold text-white">{v.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-300">{v.text}</p>

@@ -58,16 +58,14 @@ export default function ServicesPage() {
               const extra = serviceDetails[s.slug];
               return (
                 <Reveal key={s.slug} delay={(i % 2) * 80} className="h-full">
-                  <article className="card-glow flex h-full flex-col rounded-2xl border border-white/8 bg-white/[0.035] p-7 sm:p-8">
-                    <div className="flex items-start justify-between gap-4">
+                  <article className="card-spot card-shine relative flex h-full flex-col rounded-3xl p-7 sm:p-8">
+                    <div className="relative flex items-start justify-between gap-4">
                       <span
-                        className={`grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br ${serviceAccents[i]} ring-1 ring-white/10`}
+                        className={`grid h-13 w-13 place-items-center rounded-2xl bg-gradient-to-br ${serviceAccents[i]} ring-1 ring-white/10`}
                       >
                         <Icon className="h-6 w-6" />
                       </span>
-                      <span className="font-display text-sm font-semibold text-slate-500">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
+                      <span className="ribbon-tag">Service {String(i + 1).padStart(2, "0")}</span>
                     </div>
 
                     <h2 className="font-display mt-5 text-2xl font-semibold text-white">{s.title}</h2>
