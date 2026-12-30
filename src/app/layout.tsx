@@ -16,6 +16,7 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://infragle.com"),
   title: "Infragle — Web, App & Product Development Agency",
   description: site.description,
   keywords: [
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
     description: site.description,
     type: "website",
     siteName: "Infragle",
+    url: "https://infragle.com",
   },
   twitter: {
     card: "summary_large_image",
