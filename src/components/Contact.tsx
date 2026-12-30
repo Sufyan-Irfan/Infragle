@@ -7,21 +7,29 @@ import {
   LoaderCircle,
   Mail,
   MapPin,
-  MessageCircle,
-  Phone,
   Send,
   ShieldCheck,
 } from "lucide-react";
 import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
-import { services, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
-const budgets = ["Under $1k", "$1k – $5k", "$5k – $15k", "$15k+", "Not sure yet"];
+const serviceOptions = [
+  "Website Development",
+  "Custom Web Application",
+  "SaaS / MVP Development",
+  "AI Automation",
+  "Mobile App Development",
+  "Other",
+];
+
+const budgets = ["Under $1k", "$1k – $3k", "$3k – $10k", "$10k+", "Not sure yet"];
+const timelines = ["As soon as possible", "1 – 2 months", "3 – 6 months", "Flexible / not sure"];
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const inputClass =
-  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none transition focus:border-indigo-400/60 focus:bg-white/[0.06] focus:ring-2 focus:ring-indigo-500/20";
+const fieldClass =
+  "w-full rounded-lg border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 outline-none transition focus:border-accent focus:ring-2 focus:ring-soft";
+const labelClass = "mb-1.5 block text-[13px] font-medium text-ink";
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
@@ -30,7 +38,29 @@ export default function Contact() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+
+    if ((data.name || "").trim().length < 2) {
+      setError("Please enter your full name.");
+      setStatus("error");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((data.email || "").trim())) {
+      setError("Please enter a valid business email.");
+      setStatus("error");
+      return;
+    }
+    if (!data.service) {
+      setError("Please select the service you need.");
+      setStatus("error");
+      return;
+    }
+    if ((data.message || "").trim().length < 10) {
+      setError("Please write a few more details about your project.");
+      setStatus("error");
+      return;
+    }
+
     setStatus("sending");
     setError("");
     try {
@@ -53,233 +83,234 @@ export default function Contact() {
     }
   }
 
-  const contactCards = [
-    {
-      icon: Mail,
-      label: "Email us",
-      value: site.email,
-      href: `mailto:${site.email}`,
-    },
-    {
-      icon: Phone,
-      label: "Call us",
-      value: site.phone,
-      href: `tel:${site.phone.replace(/\s+/g, "")}`,
-    },
-    {
-      icon: MessageCircle,
-      label: "WhatsApp",
-      value: "Chat with us now",
-      href: `https://wa.me/${site.whatsapp}`,
-    },
-    {
-      icon: MapPin,
-      label: "Based in",
-      value: site.location,
-      href: undefined,
-    },
-  ];
-
   return (
-    <section id="contact" className="relative overflow-hidden py-16 sm:py-20">
-      {/* Backdrop */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/25 to-transparent" />
-        <div className="animate-float-slow absolute bottom-0 left-1/4 h-[420px] w-[520px] rounded-full bg-indigo-600/20 blur-[130px]" />
-        <div className="animate-float-slower absolute top-10 right-10 h-[340px] w-[340px] rounded-full bg-cyan-500/15 blur-[120px]" />
-      </div>
+    <section id="contact" className="py-16 sm:py-20">
+      <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        {/* Left: info */}
+        <Reveal className="flex flex-col">
+          <div className="flex items-start gap-4">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-white text-accent">
+              <Mail className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-xs tracking-wide text-muted uppercase">Email</p>
+              <a
+                href={`mailto:${site.email}`}
+                className="mt-0.5 block text-base font-medium break-all text-ink transition hover:text-accent"
+              >
+                {site.email}
+              </a>
+            </div>
+          </div>
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal>
-          <SectionHeading
-            align="left"
-            eyebrow="Let's talk"
-            title={
-              <>
-                Have an idea? <span className="font-light italic text-gradient">Let&apos;s build it.</span>
-              </>
-            }
-            description="Tell us about your project. We will reply within one business day with next steps and a clear plan."
-          />
+          <div className="mt-7 flex items-start gap-4">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-white text-accent">
+              <MapPin className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-xs tracking-wide text-muted uppercase">Based in</p>
+              <p className="mt-0.5 text-base font-medium text-ink">{site.location}</p>
+            </div>
+          </div>
+
+          <div className="mt-7 flex items-start gap-4">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-white text-accent">
+              <Clock className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-xs tracking-wide text-muted uppercase">Response time</p>
+              <p className="mt-0.5 text-base font-medium text-ink">Within one business day</p>
+            </div>
+          </div>
+
+          <div className="mt-10 rounded-xl border border-line bg-soft/60 p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+              <ShieldCheck className="h-4 w-4 text-accent" />
+              What happens next
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              We review your inquiry, reply with honest feedback and schedule a free
+              30-minute call. You get a fixed price before any work starts. NDAs are
+              available on request.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium text-ink">
+              <span className="rounded-md border border-line bg-white px-2.5 py-1">Free 30-minute call</span>
+              <span className="rounded-md border border-line bg-white px-2.5 py-1">Fixed quote</span>
+              <span className="rounded-md border border-line bg-white px-2.5 py-1">NDA on request</span>
+            </div>
+          </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
-          {/* Left: info */}
-          <Reveal className="flex flex-col gap-4">
-            {contactCards.map((c) => {
-              const Icon = c.icon;
-              const inner = (
-                <>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-indigo-500/25 to-cyan-500/10 text-indigo-300 ring-1 ring-white/10">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span>
-                    <span className="block text-xs text-slate-400">{c.label}</span>
-                    <span className="mt-0.5 block text-sm font-medium break-all text-white">{c.value}</span>
-                  </span>
-                </>
-              );
-              return c.href ? (
-                <a
-                  key={c.label}
-                  href={c.href}
-                  target={c.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer"
-                  className="card-spot flex min-w-0 items-center gap-4 rounded-2xl p-4"
+        {/* Right: form */}
+        <Reveal delay={80}>
+          <div className="frame relative rounded-xl p-5 sm:p-8">
+            {status === "sent" ? (
+              <div className="flex min-h-[480px] flex-col items-center justify-center text-center">
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-soft text-accent">
+                  <CheckCircle2 className="h-7 w-7" />
+                </span>
+                <h3 className="font-display mt-5 text-2xl font-semibold text-ink">
+                  Inquiry received.
+                </h3>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+                  Thank you for reaching out. We will review your message and get back
+                  to you within one business day.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="btn btn-outline mt-7"
                 >
-                  {inner}
-                </a>
-              ) : (
-                <div key={c.label} className="card-spot flex min-w-0 items-center gap-4 rounded-2xl p-4">
-                  {inner}
-                </div>
-              );
-            })}
-
-            <div className="glass mt-2 rounded-2xl p-5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Clock className="h-4 w-4 text-cyan-300" /> Quick response, no pressure
+                  Send another message
+                </button>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                Share as much or as little as you like. We will schedule a free
-                30-minute call to understand your goals and give honest advice.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-medium text-slate-300">
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-3 py-1">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" /> NDA on request
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-3 py-1">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-cyan-300" /> Free consultation
-                </span>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Right: form */}
-          <Reveal delay={100}>
-            <div className="glass relative min-w-0 overflow-hidden rounded-3xl p-5 pt-12 sm:p-8 sm:pt-12">
-              <div className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
-              <div className="ribbon-stripes absolute inset-x-0 top-0 h-1.5" />
-              <span className="ribbon-tag absolute top-4 left-5">Free 30-minute call</span>
-
-              {status === "sent" ? (
-                <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-full bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-400/30">
-                    <CheckCircle2 className="h-8 w-8" />
-                  </span>
-                  <h3 className="font-display mt-5 text-2xl font-bold text-white">Message received!</h3>
-                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-300">
-                    Thank you for reaching out. Our team will review your message
-                    and get back to you within one business day.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setStatus("idle")}
-                    className="mt-7 rounded-full border border-white/12 bg-white/5 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
-                  >
-                    Send another message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={onSubmit} className="relative space-y-5" noValidate={false}>
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="name" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Your name <span className="text-rose-400">*</span>
-                      </label>
-                      <input id="name" name="name" required minLength={2} maxLength={80} placeholder="Ali Ahmed" className={inputClass} />
-                    </div>
-                    <div>
-                      <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Email <span className="text-rose-400">*</span>
-                      </label>
-                      <input id="email" name="email" type="email" required maxLength={120} placeholder="you@company.com" className={inputClass} />
-                    </div>
-                  </div>
-
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="company" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Company <span className="text-slate-400">(optional)</span>
-                      </label>
-                      <input id="company" name="company" maxLength={100} placeholder="Company or brand" className={inputClass} />
-                    </div>
-                    <div>
-                      <label htmlFor="service" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Service needed
-                      </label>
-                      <select id="service" name="service" defaultValue="" className={`${inputClass} appearance-none`}>
-                        <option value="" className="bg-[#0a0c16]">Select a service</option>
-                        {services.map((s) => (
-                          <option key={s.slug} value={s.title} className="bg-[#0a0c16]">
-                            {s.title}
-                          </option>
-                        ))}
-                        <option value="Something else" className="bg-[#0a0c16]">Something else</option>
-                      </select>
-                    </div>
-                  </div>
-
+            ) : (
+              <form onSubmit={onSubmit} className="space-y-5" noValidate>
+                <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="budget" className="mb-1.5 block text-xs font-medium text-slate-300">
-                      Estimated budget
+                    <label htmlFor="name" className={labelClass}>
+                      Full Name <span className="text-accent">*</span>
                     </label>
-                    <select id="budget" name="budget" defaultValue="" className={`${inputClass} appearance-none`}>
-                      <option value="" className="bg-[#0a0c16]">Select a range</option>
+                    <input
+                      id="name"
+                      name="name"
+                      required
+                      minLength={2}
+                      maxLength={80}
+                      autoComplete="name"
+                      placeholder="Your full name"
+                      className={fieldClass}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className={labelClass}>
+                      Business Email <span className="text-accent">*</span>
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      maxLength={120}
+                      autoComplete="email"
+                      placeholder="you@company.com"
+                      className={fieldClass}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="company" className={labelClass}>
+                      Company Name <span className="font-normal text-muted">(optional)</span>
+                    </label>
+                    <input
+                      id="company"
+                      name="company"
+                      maxLength={100}
+                      autoComplete="organization"
+                      placeholder="Company or brand"
+                      className={fieldClass}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="service" className={labelClass}>
+                      Service Required <span className="text-accent">*</span>
+                    </label>
+                    <select id="service" name="service" required defaultValue="" className={`${fieldClass} appearance-none`}>
+                      <option value="" disabled>
+                        Select a service
+                      </option>
+                      {serviceOptions.map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="budget" className={labelClass}>
+                      Estimated Budget
+                    </label>
+                    <select id="budget" name="budget" defaultValue="" className={`${fieldClass} appearance-none`}>
+                      <option value="" disabled>
+                        Select a range
+                      </option>
                       {budgets.map((b) => (
-                        <option key={b} value={b} className="bg-[#0a0c16]">
+                        <option key={b} value={b}>
                           {b}
                         </option>
                       ))}
                     </select>
                   </div>
-
                   <div>
-                    <label htmlFor="message" className="mb-1.5 block text-xs font-medium text-slate-300">
-                      Project details <span className="text-rose-400">*</span>
+                    <label htmlFor="timeline" className={labelClass}>
+                      Project Timeline
                     </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      required
-                      minLength={10}
-                      maxLength={4000}
-                      rows={5}
-                      placeholder="Tell us what you want to build, your goals and timeline..."
-                      className={`${inputClass} resize-y`}
-                    />
+                    <select id="timeline" name="timeline" defaultValue="" className={`${fieldClass} appearance-none`}>
+                      <option value="" disabled>
+                        Select a timeline
+                      </option>
+                      {timelines.map((t) => (
+                        <option key={t} value={t}>
+                          {t}
+                        </option>
+                      ))}
+                    </select>
                   </div>
+                </div>
 
-                  {status === "error" && (
-                    <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
-                      {error}
-                    </p>
-                  )}
+                <div>
+                  <label htmlFor="message" className={labelClass}>
+                    Project Description <span className="text-accent">*</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    minLength={10}
+                    maxLength={4000}
+                    rows={6}
+                    placeholder="What are you building or improving? Share goals, key features and anything that matters."
+                    className={`${fieldClass} resize-y`}
+                  />
+                </div>
 
-                  <button
-                    type="submit"
-                    disabled={status === "sending"}
-                    className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 px-6 py-3.5 text-base font-semibold text-white shadow-[0_16px_40px_-14px_rgba(109,94,252,0.9)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
+                {status === "error" && (
+                  <p
+                    role="alert"
+                    className="rounded-lg border border-[#e3b8b8] bg-[#fdf3f3] px-4 py-3 text-sm text-[#8a2f2f]"
                   >
-                    {status === "sending" ? (
-                      <>
-                        <LoaderCircle className="h-4.5 w-4.5 animate-spin" /> Sending...
-                      </>
-                    ) : (
-                      <>
-                        Send message
-                        <Send className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </>
-                    )}
-                  </button>
-                  <p className="text-center text-[11px] text-slate-400">
-                    Your details stay private. We never share them with third parties.
+                    {error}
                   </p>
-                </form>
-              )}
-            </div>
-          </Reveal>
-        </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+                >
+                  {status === "sending" ? (
+                    <>
+                      <LoaderCircle className="h-4 w-4 animate-spin" /> Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send Inquiry
+                      <Send className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+                <p className="text-xs text-muted">
+                  Your details stay private. We never share them with third parties.
+                </p>
+              </form>
+            )}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check, Globe, Target } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import SectionHeading from "@/components/SectionHeading";
 import Process from "@/components/Process";
 import Pricing from "@/components/Pricing";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
-import { pricing, pricingNote, services } from "@/lib/site";
-import { serviceAccents, serviceDetails, serviceIcons } from "@/lib/service-details";
+import { services } from "@/lib/site";
+import { serviceDetails, serviceIcons } from "@/lib/service-details";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -21,9 +20,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
-  if (!service) return { title: "Service not found — Infragle" };
+  if (!service) return { title: "Service not found" };
   return {
-    title: `${service.title} — Services | Infragle`,
+    title: `${service.title} — Services`,
     description: `${service.description} Fixed price agreed before work starts, with weekly demos.`,
   };
 }
@@ -35,11 +34,12 @@ export default async function ServiceDetailPage({ params }: Params) {
 
   const service = services[index];
   const extra = serviceDetails[service.slug];
-  const Icon = serviceIcons[service.slug] ?? Globe;
+  if (!extra) notFound();
+  const Icon = serviceIcons[service.slug];
   const others = services.filter((s) => s.slug !== service.slug);
 
   return (
-    <main>
+    <main className="page-enter">
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },
@@ -48,132 +48,167 @@ export default async function ServiceDetailPage({ params }: Params) {
         ]}
         eyebrow={`Service ${String(index + 1).padStart(2, "0")}`}
         title={
-          <>
-            <span
-              className={`mr-4 inline-grid h-14 w-14 translate-y-[-2px] place-items-center rounded-2xl bg-gradient-to-br align-middle ${serviceAccents[index]} ring-1 ring-white/10`}
-            >
-              <Icon className="h-7 w-7" />
-            </span>
-            {service.title}
-          </>
+          <span className="inline-flex items-start gap-4">
+            {Icon && (
+              <span className="mt-2 grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-line bg-white text-accent sm:mt-3 sm:h-14 sm:w-14">
+                <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+              </span>
+            )}
+            <span>{service.title}</span>
+          </span>
         }
-        description={extra?.lead ?? service.description}
+        description={extra.lead}
       >
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
-          >
-            Get a free quote
-            <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/contact" className="btn btn-primary">
+            Discuss a Project
+            <ArrowUpRight className="h-4 w-4" />
           </Link>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/10"
-          >
+          <Link href="/services" className="btn btn-outline">
             <ArrowLeft className="h-4 w-4" />
-            All services
+            All Services
           </Link>
         </div>
       </PageHero>
 
-      {/* What you get */}
-      <section className="relative py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-            <Reveal>
-              <div className="glass rounded-3xl p-6 sm:p-8">
-                <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-                  What you <span className="font-light italic text-gradient">get</span>
-                </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
-                  {service.description}
-                </p>
-                <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-                  {(extra?.deliverables ?? service.points).map((d) => (
-                    <li
-                      key={d}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/8 bg-white/[0.035] px-4 py-3 text-sm text-slate-200"
-                    >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+      {/* Includes + problems */}
+      <section className="py-16 sm:py-20">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="lg:col-span-7">
+            <span className="eyebrow">What the service includes</span>
+            <h2 className="font-display mt-4 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+              Everything needed to ship and run it.
+            </h2>
+            <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {extra.includes.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 border-b border-line pb-3 text-sm leading-relaxed text-ink/85">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
 
-            <div className="flex flex-col gap-5">
-              <Reveal delay={80}>
-                <div className="glass rounded-3xl p-6 sm:p-7">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-indigo-500/25 to-cyan-500/10 text-indigo-300 ring-1 ring-white/10">
-                    <Target className="h-5 w-5" />
-                  </span>
-                  <h3 className="font-display mt-4 text-lg font-semibold text-white">Best for</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                    {extra?.bestFor ?? "Teams that want a reliable partner from idea to launch."}
-                  </p>
-                </div>
-              </Reveal>
-
-              <Reveal delay={140}>
-                <div className="glass rounded-3xl p-6 sm:p-7">
-                  <h3 className="font-display text-lg font-semibold text-white">Starting price</h3>
-                  <ul className="mt-4 space-y-3">
-                    {pricing.slice(0, 4).map((p) => (
-                      <li key={p.name} className="flex items-start justify-between gap-3 text-sm">
-                        <span className="text-slate-300">{p.name}</span>
-                        <span className="shrink-0 font-semibold text-white">from {p.price}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-4 text-xs leading-relaxed text-slate-400">{pricingNote}</p>
-                  <Link
-                    href="/pricing"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 transition hover:text-white"
-                  >
-                    See full pricing
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </Reveal>
+          <Reveal delay={90} className="lg:col-span-5">
+            <div className="rounded-xl border border-line bg-soft/60 p-6 sm:p-7">
+              <span className="eyebrow">Best for</span>
+              <p className="mt-4 text-sm leading-relaxed text-ink/80">{extra.bestFor}</p>
+              <h3 className="font-display mt-7 text-lg font-semibold text-ink">Problems it solves</h3>
+              <ul className="mt-4 space-y-3">
+                {extra.problems.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink/80">
+                    <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Deliverables + technologies */}
+      <section className="border-t border-line bg-white py-16 sm:py-20">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="lg:col-span-7">
+            <span className="eyebrow">Typical deliverables</span>
+            <h2 className="font-display mt-4 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+              What you receive at the end.
+            </h2>
+            <div className="mt-8 border-t border-line">
+              {extra.deliverables.map((item, i) => (
+                <div key={item} className="flex items-start gap-5 border-b border-line py-4 text-sm text-ink/85 sm:text-[15px]">
+                  <span className="font-display text-xs font-semibold tracking-[0.14em] text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {item}
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={90} className="lg:col-span-5">
+            <span className="eyebrow">Relevant technologies</span>
+            <h2 className="font-display mt-4 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+              Proven tools, chosen for fit.
+            </h2>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {extra.technologies.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-lg border border-line bg-paper px-3.5 py-2 text-sm font-medium text-ink"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Development process */}
+      <section className="border-t border-line py-16 sm:py-20">
+        <div className="container-x">
+          <Reveal>
+            <span className="eyebrow">Development process</span>
+            <h2 className="font-display mt-4 max-w-2xl text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+              How this service runs, step by step.
+            </h2>
+          </Reveal>
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+            {extra.process.map((p, i) => (
+              <Reveal key={p.step} as="li" delay={i * 70} className="border-t border-line pt-5">
+                <span className="font-display text-xs font-semibold tracking-[0.16em] text-accent">
+                  STEP {p.step}
+                </span>
+                <h3 className="font-display mt-2 text-lg font-semibold tracking-tight text-ink">
+                  {p.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+          <Reveal delay={100}>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href="/contact" className="btn btn-primary">
+                Discuss a Project
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Other services */}
-      <section className="relative py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="border-t border-line bg-white py-16 sm:py-20">
+        <div className="container-x">
           <Reveal>
-            <SectionHeading
-              align="left"
-              eyebrowStyle="bar"
-              eyebrow="More services"
-              title={
-                <>
-                  Other ways we can <span className="font-light italic text-cyan-300">help you</span>
-                </>
-              }
-            />
+            <span className="eyebrow">More services</span>
+            <h2 className="font-display mt-4 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+              Other ways we can help.
+            </h2>
           </Reveal>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 50}>
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="group flex h-full flex-col rounded-xl border border-white/8 bg-white/[0.035] p-5 transition hover:border-white/20 hover:bg-white/[0.06]"
-                >
-                  <span className="flex items-center justify-between gap-3">
-                    <span className="font-display text-base font-semibold text-white">{s.title}</span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300" />
-                  </span>
-                  <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-400">
-                    {s.description}
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {others.map((s, i) => {
+              const OtherIcon = serviceIcons[s.slug];
+              return (
+                <Reveal key={s.slug} delay={i * 50}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="card-lift group flex h-full items-start justify-between gap-4 rounded-xl border border-line bg-paper p-5"
+                  >
+                    <span>
+                      <span className="flex items-center gap-2.5">
+                        {OtherIcon && <OtherIcon className="h-4 w-4 text-accent" />}
+                        <span className="font-display text-base font-semibold text-ink">{s.title}</span>
+                      </span>
+                      <span className="mt-2 block text-sm leading-relaxed text-muted">{s.description}</span>
+                    </span>
+                    <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -185,8 +220,7 @@ export default async function ServiceDetailPage({ params }: Params) {
         title={
           <>
             Ready to start your{" "}
-            <span className="font-light italic text-gradient">{service.title.toLowerCase()}</span>{" "}
-            project?
+            <span className="text-[#9fc2de]">{service.shortTitle.toLowerCase()}</span> project?
           </>
         }
       />

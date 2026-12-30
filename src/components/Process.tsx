@@ -1,89 +1,218 @@
-import Link from "next/link";
-import { MessagesSquare, PenTool, Code2, Rocket, Sparkles } from "lucide-react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  ClipboardList,
+  Code2,
+  PenTool,
+  Rocket,
+  Search,
+  type LucideIcon,
+} from "lucide-react";
 import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
 import { processNote, processSteps } from "@/lib/site";
 
-const icons = [MessagesSquare, PenTool, Code2, Rocket];
+const icons: LucideIcon[] = [Search, ClipboardList, PenTool, Code2, Rocket];
+const RING_R = 54;
+const RING_C = 2 * Math.PI * RING_R;
 
 export default function Process() {
+  const listRef = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
+  const [fill, setFill] = useState(0);
+
+  useEffect(() => {
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      const list = listRef.current;
+      if (!list) return;
+      const rect = list.getBoundingClientRect();
+      const anchor = window.innerHeight * 0.45;
+      const total = Math.max(1, rect.height);
+      setFill(Math.min(1, Math.max(0, (anchor - rect.top) / total)));
+
+      const items = Array.from(list.querySelectorAll<HTMLElement>("[data-step]"));
+      let current = 0;
+      items.forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= anchor) current = i;
+      });
+      setActive(current);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const step = processSteps[active] ?? processSteps[0];
+  const ActiveIcon = icons[active] ?? Search;
+  const progress = (active + 1) / processSteps.length;
+
   return (
-    <section id="process" className="relative overflow-hidden py-16 sm:py-20">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      <div className="pointer-events-none absolute top-1/2 right-0 -z-10 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-cyan-600/10 blur-[130px]" />
+    <section
+      id="process"
+      className="relative overflow-hidden border-t border-white/10 bg-navy py-20 text-white sm:py-28"
+    >
+      <div className="hero-grid-dark pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_80%_10%,#000_10%,transparent_75%)]" />
+      <div className="pointer-events-none absolute top-1/3 -left-24 h-72 w-72 rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="container-x relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        {/* Left: sticky progress panel */}
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <Reveal>
-            <SectionHeading
-              align="left"
-              eyebrowStyle="bar"
-              eyebrow="How we work"
-              title={
-                <>
-                  A simple process, <span className="font-light italic text-indigo-300">serious results</span>
-                </>
-              }
-              description="No black boxes. You see progress every week and know exactly what comes next."
-            />
+            <span className="eyebrow eyebrow-dark">05 — Our Process</span>
+            <h2 className="font-display mt-5 max-w-xl text-[2rem] leading-[1.08] font-semibold text-white sm:text-[2.6rem]">
+              From the first conversation to the{" "}
+              <span className="text-sky">final launch.</span>
+            </h2>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-white/65">
+              A clear path with five defined stages. You always know what is
+              happening and what comes next.
+            </p>
           </Reveal>
+
           <Reveal delay={100}>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/10"
-            >
-              Book a free call
-            </Link>
-          </Reveal>
-        </div>
+            <div className="mt-9 flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.045] p-5 sm:gap-6 sm:p-6">
+              {/* Progress ring */}
+              <div className="relative h-[116px] w-[116px] shrink-0 sm:h-[128px] sm:w-[128px]">
+                <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
+                  <circle
+                    cx="64"
+                    cy="64"
+                    r={RING_R}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.12)"
+                    strokeWidth="6"
+                  />
+                  <circle
+                    cx="64"
+                    cy="64"
+                    r={RING_R}
+                    fill="none"
+                    stroke="#3978d5"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    strokeDasharray={RING_C}
+                    strokeDashoffset={RING_C * (1 - progress)}
+                    style={{ transition: "stroke-dashoffset 0.6s cubic-bezier(0.22,1,0.36,1)" }}
+                  />
+                </svg>
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="font-display text-[2rem] leading-none font-semibold text-white">
+                    {step.step}
+                  </span>
+                  <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-white/45">
+                    / 0{processSteps.length}
+                  </span>
+                </div>
+              </div>
 
-        <div className="relative mt-12">
-          {/* Connector line (desktop) */}
-          <div className="pointer-events-none absolute top-14 right-[8%] left-[8%] hidden border-t border-dashed border-white/15 lg:block" />
+              <div key={step.step} className="page-enter min-w-0">
+                <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-sky uppercase">
+                  <ActiveIcon className="h-4 w-4" />
+                  Step {step.step}
+                </span>
+                <h3 className="font-display mt-2 text-2xl font-semibold tracking-tight text-white">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/65">{step.description}</p>
+              </div>
+            </div>
 
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((s, i) => {
-              const Icon = icons[i] ?? Code2;
-              return (
-                <Reveal
-                  key={s.step}
-                  as="li"
-                  delay={i * 100}
-                  className={`h-full ${i % 2 === 1 ? "lg:mt-12" : ""}`}
-                >
-                  <article className="card-spot card-shine relative flex h-full flex-col rounded-3xl p-6 pt-7">
-                    <span
-                      aria-hidden
-                      className="text-outline font-display pointer-events-none absolute top-3 right-4 text-[72px] leading-none font-black tracking-tighter opacity-60 select-none"
-                    >
-                      {s.step}
-                    </span>
-
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500/30 to-cyan-500/10 text-indigo-200 ring-1 ring-white/10">
-                      <Icon className="h-6 w-6" />
-                    </span>
-
-                    <span className="ribbon-tag mt-6 self-start">
-                      <Sparkles className="h-3 w-3" /> Step {s.step}
-                    </span>
-
-                    <h3 className="font-display mt-3 text-lg font-semibold text-white">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">{s.description}</p>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </ol>
-        </div>
-
-        <Reveal delay={120}>
-          <div className="relative mt-10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035]">
-            <div className="ribbon-stripes absolute inset-y-0 left-0 w-2" />
-            <p className="px-5 py-4 text-center text-sm leading-relaxed text-slate-200 sm:text-[15px]">
+            <p className="mt-6 border-l-2 border-accent pl-4 text-sm leading-relaxed text-white/60">
               {processNote}
             </p>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
+
+        {/* Right: scroll-driven timeline */}
+        <ol ref={listRef} className="relative">
+          <span
+            className="pointer-events-none absolute top-4 bottom-4 left-3 w-px bg-white/12"
+            aria-hidden="true"
+          />
+          <span
+            className="pointer-events-none absolute top-4 left-3 w-[2px] -translate-x-[0.5px] rounded-full bg-accent transition-[height] duration-200 ease-out"
+            style={{ height: `calc((100% - 32px) * ${fill})` }}
+            aria-hidden="true"
+          />
+
+          {processSteps.map((s, i) => {
+            const Icon = icons[i] ?? Search;
+            const isActive = i === active;
+            const isDone = i < active;
+            return (
+              <li
+                key={s.step}
+                data-step
+                className="relative pb-8 pl-14 last:pb-0"
+              >
+                <span
+                  className={`absolute top-2.5 left-0 z-10 grid h-6 w-6 place-items-center rounded-full border-2 transition-all duration-300 ${
+                    isActive
+                      ? "scale-110 border-accent bg-accent"
+                      : isDone
+                        ? "border-accent bg-navy"
+                        : "border-white/25 bg-navy"
+                  }`}
+                  aria-hidden="true"
+                >
+                  {isActive && <span className="h-2 w-2 rounded-full bg-white" />}
+                </span>
+
+                <div
+                  className={`rounded-2xl border p-5 transition-all duration-500 sm:p-6 ${
+                    isActive
+                      ? "translate-x-0 border-white/20 bg-white/[0.07]"
+                      : "border-white/[0.06] bg-white/[0.02]"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`grid h-9 w-9 place-items-center rounded-lg transition-colors duration-300 ${
+                        isActive ? "bg-accent text-white" : "bg-white/10 text-sky"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span
+                      className={`font-display text-xs font-semibold tracking-[0.16em] uppercase transition-colors ${
+                        isActive ? "text-sky" : "text-white/35"
+                      }`}
+                    >
+                      Step {s.step}
+                    </span>
+                  </div>
+                  <h3
+                    className={`font-display mt-4 text-xl font-semibold tracking-tight transition-colors sm:text-[1.4rem] ${
+                      isActive ? "text-white" : isDone ? "text-white/70" : "text-white/45"
+                    }`}
+                  >
+                    {s.title}
+                  </h3>
+                  <p
+                    className={`mt-2 max-w-lg text-sm leading-relaxed transition-colors ${
+                      isActive ? "text-white/70" : "text-white/40"
+                    }`}
+                  >
+                    {s.description}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

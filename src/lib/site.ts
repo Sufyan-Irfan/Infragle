@@ -1,62 +1,67 @@
 export const site = {
   name: "Infragle",
-  tagline: "We build software that moves business forward.",
+  tagline: "Ideas to impact.",
+  statement:
+    "We turn complex ideas into purposeful digital products through thoughtful design, engineering and technology.",
   description:
-    "Infragle is a full-stack product studio. We design and build websites, web apps and mobile apps for startups and growing businesses.",
+    "Infragle is a digital product and development studio. We design and build websites, custom software and AI-powered solutions for businesses and growing startups in the US, UK and beyond.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@infragle.com",
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+92 300 0000000",
-  whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "923000000000",
-  location: "Karachi, Pakistan — working worldwide",
+  location: "Karachi, Pakistan — working with clients worldwide",
+  timezone: "UTC+5",
   socials: {
-    linkedin: "https://linkedin.com/company/infragle",
-    github: "https://github.com/infragle",
-    x: "https://x.com/infragle",
-    instagram: "https://instagram.com/infragle",
+    linkedin: "https://www.linkedin.com/company/infragle",
+    instagram: "https://www.instagram.com/infragle",
   },
 } as const;
+
+export const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/projects", label: "Our Work" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
 
 export const services = [
   {
     slug: "web-development",
-    title: "Website Development",
+    title: "Website Design & Development",
+    shortTitle: "Websites",
     description:
-      "Fast, beautiful marketing sites, landing pages and portfolios. Built to rank on Google and turn visitors into customers.",
+      "Modern, responsive and performance-focused websites that communicate your brand and support business goals.",
     points: ["Marketing sites", "Landing pages", "CMS integration", "SEO ready"],
   },
   {
-    slug: "web-apps",
-    title: "Web App Development",
+    slug: "web-applications",
+    title: "Custom Web Application Development",
+    shortTitle: "Web apps",
     description:
-      "Custom SaaS products, dashboards and internal tools. Clean architecture, secure auth and smooth real-time experiences.",
-    points: ["SaaS platforms", "Admin dashboards", "REST & realtime APIs", "Role-based auth"],
+      "Purpose-built applications, dashboards and business systems designed around your workflows.",
+    points: ["Admin dashboards", "Business systems", "Role-based access", "REST APIs"],
+  },
+  {
+    slug: "saas-mvp",
+    title: "SaaS & MVP Development",
+    shortTitle: "SaaS & MVP",
+    description:
+      "Transform product ideas into functional, scalable digital products.",
+    points: ["MVP scoping", "Multi-tenant architecture", "Subscription flows", "Launch support"],
+  },
+  {
+    slug: "ai-automation",
+    title: "AI & Workflow Automation",
+    shortTitle: "AI & automation",
+    description:
+      "Integrate intelligent automation into business processes to reduce repetitive work and improve efficiency.",
+    points: ["AI voice agents", "Workflow automation", "API integrations", "Internal tools"],
   },
   {
     slug: "mobile-apps",
-    title: "Mobile App Development",
+    title: "Mobile Application Development",
+    shortTitle: "Mobile apps",
     description:
-      "Native-feel iOS and Android apps from one codebase. We handle design, build, testing and store release.",
-    points: ["iOS & Android", "React Native", "Push notifications", "Store launch"],
-  },
-  {
-    slug: "ui-ux",
-    title: "UI/UX Design",
-    description:
-      "Interfaces that feel simple and look sharp. Research, wireframes, prototypes and a reusable design system.",
-    points: ["Product design", "Wireframes & prototypes", "Design systems", "Brand identity"],
-  },
-  {
-    slug: "ecommerce",
-    title: "E-Commerce Solutions",
-    description:
-      "Online stores that load fast and sell well. Product catalogs, payments, shipping and analytics in one flow.",
-    points: ["Custom storefronts", "Payment gateways", "Inventory & orders", "Conversion optimization"],
-  },
-  {
-    slug: "cloud-devops",
-    title: "Cloud, APIs & Support",
-    description:
-      "Backends, integrations and infrastructure that stay up. We deploy, monitor, secure and improve your product.",
-    points: ["Backend & databases", "Third-party integrations", "Cloud deployment", "Maintenance & support"],
+      "Build intuitive mobile experiences for modern businesses and digital products.",
+    points: ["iOS & Android", "React Native", "Push notifications", "Store release"],
   },
 ] as const;
 
@@ -65,97 +70,100 @@ export const processSteps = [
     step: "01",
     title: "Discover",
     description:
-      "We listen. Goals, users, competitors and scope get clear before any code is written.",
+      "We understand your business, audience, requirements and challenges before proposing anything.",
   },
   {
     step: "02",
-    title: "Design",
+    title: "Define",
     description:
-      "Wireframes become polished, clickable designs. You approve the look and feel early.",
+      "We establish the scope, functionality and technical direction, with a fixed price agreed up front.",
   },
   {
     step: "03",
-    title: "Build",
+    title: "Design",
     description:
-      "We ship in short sprints with weekly demos. Clean code, tests and clear communication.",
+      "We create intuitive interfaces and user experiences that keep the product easy to use.",
   },
   {
     step: "04",
-    title: "Launch & Grow",
+    title: "Develop",
     description:
-      "We deploy, monitor and optimize after launch. Your product keeps getting better.",
+      "We build, integrate and test the solution in weekly demo checkpoints so you always see progress.",
+  },
+  {
+    step: "05",
+    title: "Launch",
+    description:
+      "We deploy, hand over the product and support you with updates and fixes after launch.",
   },
 ] as const;
 
 export const processNote =
   "Fixed price agreed before we start. Demo checkpoints every week — you always see progress.";
 
+export const differentiators = [
+  {
+    title: "Business-first thinking",
+    text: "We understand the problem before choosing the technology.",
+  },
+  {
+    title: "Thoughtful engineering",
+    text: "We focus on maintainable architecture, functionality and quality.",
+  },
+  {
+    title: "Transparent collaboration",
+    text: "Clear communication, defined milestones and direct collaboration.",
+  },
+  {
+    title: "Long-term perspective",
+    text: "We build with scalability, maintainability and future improvements in mind.",
+  },
+] as const;
+
 export const techCategories = [
   {
-    title: "Languages & Frameworks",
+    title: "Frontend",
     items: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Tailwind CSS",
-      "React Native",
-      "Flutter",
-      "Python",
-      "Express.js",
-      "Vue.js",
+      { name: "React", logo: "/tech/react-original.svg" },
+      { name: "Next.js", logo: "/tech/nextjs-original.svg" },
+      { name: "JavaScript", logo: "/tech/javascript-original.svg" },
+      { name: "HTML5", logo: "/tech/html5-original.svg" },
+      { name: "CSS3", logo: "/tech/css3-original.svg" },
     ],
   },
   {
-    title: "Backend & Data",
+    title: "Backend",
     items: [
-      "PostgreSQL",
-      "Supabase",
-      "MongoDB",
-      "Redis",
-      "Prisma",
-      "GraphQL",
-      "Firebase",
-      "REST APIs",
-      "Stripe",
-      "Shopify",
+      { name: "Node.js", logo: "/tech/nodejs-original.svg" },
+      { name: "Express.js", logo: "/tech/express-original.svg" },
     ],
   },
   {
-    title: "Cloud & DevOps",
+    title: "Databases",
     items: [
-      "AWS",
-      "Vercel",
-      "Docker",
-      "Kubernetes",
-      "GitHub Actions",
-      "Nginx",
-      "Cloudflare",
-      "Linux",
-      "Terraform",
-      "Sentry",
+      { name: "MongoDB", logo: "/tech/mongodb-original.svg" },
+      { name: "MySQL", logo: "/tech/mysql-original.svg" },
+      { name: "Firebase", logo: "/tech/firebase-plain.svg" },
     ],
   },
   {
-    title: "Design & Tools",
+    title: "Tools & Integrations",
     items: [
-      "Figma",
-      "Framer",
-      "WordPress",
-      "Jest",
-      "Playwright",
-      "Postman",
-      "Linear",
-      "Notion",
-      "Git",
-      "Storybook",
+      { name: "Git", logo: "/tech/git-original.svg" },
+      { name: "GitHub", logo: "/tech/github-original.svg" },
+      { name: "Vercel", logo: "/tech/vercel-original.svg" },
+      { name: "REST APIs", icon: "rest" as const },
     ],
+  },
+  {
+    title: "AI",
+    items: [{ name: "AI integrations", icon: "ai" as const }],
   },
 ] as const;
 
 export const stats = [
-  { value: "4", label: "Products built" },
-  { value: "Fixed", label: "Price before start" },
+  { value: "4", label: "Projects built" },
+  { value: "15", label: "Tools in our stack" },
   { value: "1 day", label: "Reply time" },
   { value: "UTC+5", label: "Pakistan time zone" },
 ] as const;

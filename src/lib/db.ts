@@ -32,6 +32,7 @@ export type InquiryInput = {
   company?: string;
   service?: string;
   budget?: string;
+  timeline?: string;
   message: string;
 };
 
@@ -70,6 +71,7 @@ const SCHEMA = [
     company TEXT,
     service TEXT,
     budget TEXT,
+    timeline TEXT,
     message TEXT NOT NULL,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
@@ -95,9 +97,14 @@ async function init(db: Client) {
   for (const sql of SCHEMA) {
     await db.execute(sql);
   }
-  // Add the screenshot column to tables created before it existed.
+  // Add columns to tables created before they existed.
   try {
     await db.execute("ALTER TABLE projects ADD COLUMN image TEXT NOT NULL DEFAULT ''");
+  } catch {
+    // Column already exists.
+  }
+  try {
+    await db.execute("ALTER TABLE inquiries ADD COLUMN timeline TEXT");
   } catch {
     // Column already exists.
   }
@@ -251,14 +258,15 @@ export async function getTestimonials(): Promise<Testimonial[]> {
 export async function createInquiry(input: InquiryInput): Promise<number> {
   const db = await getDb();
   const result = await db.execute({
-    sql: `INSERT INTO inquiries (name, email, company, service, budget, message)
-          VALUES (?, ?, ?, ?, ?, ?)`,
+    sql: `INSERT INTO inquiries (name, email, company, service, budget, timeline, message)
+          VALUES (?, ?, ?, ?, ?, ?, ?)`,
     args: [
       input.name,
       input.email,
       input.company || null,
       input.service || null,
       input.budget || null,
+      input.timeline || null,
       input.message,
     ],
   });

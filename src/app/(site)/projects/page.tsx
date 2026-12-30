@@ -7,34 +7,32 @@ import { getProjects } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Projects — Our Work | Infragle",
+  title: "Our Work",
   description:
-    "Real products built by Infragle: SLOVENT booking marketplace, HaalChaal AI voice check-ins, Finventory accounting system and the RMI Surfaces website.",
+    "Selected work by Infragle: Finventory accounting platform, SLOVENT booking marketplace, HaalChaal AI voice concept and the RMI Surfaces website.",
 };
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
 
   return (
-    <main>
+    <main className="page-enter">
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },
-          { href: "/projects", label: "Projects" },
+          { href: "/projects", label: "Our Work" },
         ]}
-        eyebrow="Our work"
+        eyebrow="Our Work"
         title={
           <>
-            Projects we have{" "}
-            <span className="font-light italic text-gradient">designed and built</span>
+            Selected work. <span className="text-accent">Real solutions.</span>
           </>
         }
-        description="Real products, used by real people. Open any project to read the full story, see screenshots and find live links."
+        description="A curated look at the products and websites we have designed and developed. Each project is labelled as a product, a prototype or a client project."
       />
 
-      <section className="relative pb-14 sm:pb-20">
-        <div className="pointer-events-none absolute top-0 left-0 -z-10 h-[420px] w-[420px] rounded-full bg-indigo-700/10 blur-[120px]" />
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="py-16 sm:py-24">
+        <div className="container-x">
           <ProjectGrid projects={projects} />
         </div>
       </section>

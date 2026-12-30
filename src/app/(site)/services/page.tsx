@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Globe, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Process from "@/components/Process";
 import Pricing from "@/components/Pricing";
+import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 import { services } from "@/lib/site";
-import { serviceAccents, serviceDetails, serviceIcons } from "@/lib/service-details";
+import { serviceDetails, serviceIcons } from "@/lib/service-details";
 
 export const metadata: Metadata = {
-  title: "Services — Web, App, AI & Design | Infragle",
+  title: "Services — Websites, Software, AI & Mobile",
   description:
-    "Web development, web apps, mobile apps, UI/UX design, e-commerce and cloud support. Fixed price agreed before work starts, with weekly demos.",
+    "Website development, custom web applications, SaaS and MVP development, AI and workflow automation, and mobile app development. Fixed price agreed before work starts.",
 };
 
 export default function ServicesPage() {
   return (
-    <main>
+    <main className="page-enter">
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },
@@ -26,94 +27,159 @@ export default function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            Everything you need to{" "}
-            <span className="font-light italic text-gradient">ship a great product</span>
+            Digital solutions built around <span className="text-accent">real business needs.</span>
           </>
         }
-        description="From the first sketch to the final deploy, we cover the full product lifecycle under one roof. Pick a service to see what you get and how it works."
+        description="From the first idea to the final product, we design and build websites, custom software and AI-powered solutions. Every service starts with the problem, not the technology."
       >
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
-          >
-            Get a free quote
-            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/contact" className="btn btn-primary">
+            Discuss a Project
+            <ArrowUpRight className="h-4 w-4" />
           </Link>
-          <Link
-            href="/pricing"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/10"
-          >
-            See pricing
+          <Link href="/pricing" className="btn btn-outline">
+            See Pricing
           </Link>
         </div>
       </PageHero>
 
-      <section className="relative py-10 sm:py-14">
-        <div className="pointer-events-none absolute top-1/3 left-0 -z-10 h-[420px] w-[420px] rounded-full bg-indigo-700/10 blur-[120px]" />
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-5 lg:grid-cols-2">
-            {services.map((s, i) => {
-              const Icon = serviceIcons[s.slug] ?? Globe;
-              const extra = serviceDetails[s.slug];
-              return (
-                <Reveal key={s.slug} delay={(i % 2) * 80} className="h-full">
-                  <article className="card-spot card-shine relative flex h-full flex-col rounded-3xl p-7 sm:p-8">
-                    <div className="relative flex items-start justify-between gap-4">
-                      <span
-                        className={`grid h-13 w-13 place-items-center rounded-2xl bg-gradient-to-br ${serviceAccents[i]} ring-1 ring-white/10`}
-                      >
-                        <Icon className="h-6 w-6" />
-                      </span>
-                      <span className="ribbon-tag">Service {String(i + 1).padStart(2, "0")}</span>
-                    </div>
+      {/* Quick index */}
+      <section className="border-b border-line bg-white py-10">
+        <div className="container-x flex flex-wrap gap-x-8 gap-y-3">
+          {services.map((s, i) => (
+            <a
+              key={s.slug}
+              href={`#${s.slug}`}
+              className="font-display text-sm font-medium text-muted transition hover:text-ink"
+            >
+              <span className="mr-2 text-xs font-semibold text-accent">{String(i + 1).padStart(2, "0")}</span>
+              {s.title}
+            </a>
+          ))}
+        </div>
+      </section>
 
-                    <h2 className="font-display mt-5 text-2xl font-semibold text-white">{s.title}</h2>
-                    <p className="mt-3 text-[15px] leading-relaxed text-slate-200">{s.description}</p>
-                    {extra && (
-                      <p className="mt-3 text-sm leading-relaxed text-slate-400">{extra.lead}</p>
-                    )}
-
-                    <div className="mt-6 border-t border-white/8 pt-5">
-                      <p className="text-[11px] font-semibold tracking-[0.16em] text-cyan-300 uppercase">
-                        What you get
+      {/* Service sections */}
+      <section className="py-16 sm:py-24">
+        <div className="container-x space-y-20 sm:space-y-28">
+          {services.map((s, i) => {
+            const Icon = serviceIcons[s.slug];
+            const extra = serviceDetails[s.slug];
+            if (!extra) return null;
+            return (
+              <Reveal key={s.slug} as="article" className="scroll-mt-28" >
+                <div id={s.slug} className="scroll-mt-28 border-t border-line pt-10">
+                  <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+                    <div className="lg:col-span-5">
+                      <div className="flex items-center gap-4">
+                        <span className="font-display text-sm font-semibold tracking-[0.14em] text-accent">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="grid h-11 w-11 place-items-center rounded-lg border border-line bg-white text-accent">
+                          {Icon && <Icon className="h-5 w-5" />}
+                        </span>
+                      </div>
+                      <h2 className="font-display mt-5 text-[1.9rem] leading-[1.1] font-semibold tracking-tight text-ink sm:text-[2.4rem]">
+                        {s.title}
+                      </h2>
+                      <p className="mt-4 text-base leading-relaxed text-muted sm:text-[17px]">
+                        {extra.lead}
                       </p>
-                      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                        {(extra?.deliverables ?? s.points).map((d) => (
-                          <li key={d} className="flex items-start gap-2 text-[13px] leading-snug text-slate-300">
-                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400" />
-                            {d}
-                          </li>
-                        ))}
-                      </ul>
+
+                      <div className="mt-7 rounded-xl border border-line bg-soft/60 p-5">
+                        <p className="text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
+                          Best for
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-ink/80">{extra.bestFor}</p>
+                      </div>
+
+                      <div className="mt-7 flex flex-wrap gap-3">
+                        <Link href={`/services/${s.slug}`} className="btn btn-primary">
+                          Service Details
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                        <Link href="/contact" className="btn btn-outline">
+                          Discuss a Project
+                        </Link>
+                      </div>
                     </div>
 
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/8 pt-5">
-                      <Link
-                        href={`/services/${s.slug}`}
-                        className="group inline-flex items-center gap-1.5 text-sm font-semibold text-white transition hover:text-cyan-300"
-                      >
-                        Explore {s.title}
-                        <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </Link>
-                      <Link
-                        href="/contact"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
-                      >
-                        <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
-                        Get a quote
-                      </Link>
+                    <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
+                      <div>
+                        <h3 className="text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
+                          What it includes
+                        </h3>
+                        <ul className="mt-4 space-y-2.5">
+                          {extra.includes.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink/85">
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <h3 className="text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
+                          Problems it solves
+                        </h3>
+                        <ul className="mt-4 space-y-2.5">
+                          {extra.problems.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink/85">
+                              <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <h3 className="text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
+                          Typical deliverables
+                        </h3>
+                        <ul className="mt-4 space-y-2.5">
+                          {extra.deliverables.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink/85">
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <h3 className="text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
+                          Technologies
+                        </h3>
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {extra.technologies.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-md border border-line bg-white px-2.5 py-1 text-xs font-medium text-muted"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                        <h3 className="mt-6 text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
+                          How we work
+                        </h3>
+                        <p className="mt-3 text-sm leading-relaxed text-muted">
+                          {extra.process.map((p) => p.title).join(" → ")}. Each stage ends with a clear checkpoint.
+                        </p>
+                      </div>
                     </div>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 
       <Process />
       <Pricing />
+      <Faq />
       <CtaBand />
     </main>
   );

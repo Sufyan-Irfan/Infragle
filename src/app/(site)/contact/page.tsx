@@ -4,14 +4,14 @@ import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
 
 export const metadata: Metadata = {
-  title: "Contact — Start a project | Infragle",
+  title: "Contact — Start a Project",
   description:
-    "Tell us about your project. Infragle replies within one business day. Based in Karachi, Pakistan — working worldwide.",
+    "Tell us about your project. Infragle reviews every inquiry and replies within one business day. Based in Karachi, Pakistan — working worldwide.",
 };
 
 export default function ContactPage() {
   return (
-    <main>
+    <main className="page-enter">
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },
@@ -20,11 +20,10 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Let&apos;s talk about{" "}
-            <span className="font-light italic text-gradient">your project</span>
+            Let&apos;s talk about <span className="text-accent">your next project.</span>
           </>
         }
-        description="Share your idea, goals and timeline. We reply within one business day and offer a free 30-minute call to plan the next steps."
+        description="Share a little about your idea, challenge or project requirements. Our team will review your inquiry and get back to you."
       />
 
       <Contact />

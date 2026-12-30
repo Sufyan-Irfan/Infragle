@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 
@@ -9,26 +9,31 @@ const inter = Inter({
   display: "swap",
 });
 
-const sora = Sora({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-sora",
+  variable: "--font-manrope",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://infragle.com"),
-  title: "Infragle — Web, App & Product Development Agency",
+  title: {
+    default: "Infragle — Digital Product & Development Studio",
+    template: "%s | Infragle",
+  },
   description: site.description,
   keywords: [
     "Infragle",
-    "web development agency",
-    "web app development",
+    "digital product studio",
+    "software development studio",
+    "web development",
+    "custom web applications",
+    "SaaS MVP development",
+    "AI automation",
     "mobile app development",
-    "UI UX design",
-    "software agency",
   ],
   openGraph: {
-    title: "Infragle — We build software that moves business forward",
+    title: "Infragle — Ideas to impact.",
     description: site.description,
     type: "website",
     siteName: "Infragle",
@@ -36,13 +41,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Infragle — Web, App & Product Development Agency",
+    title: "Infragle — Ideas to impact.",
     description: site.description,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05060b",
+  themeColor: "#f7f8f7",
 };
 
 export default function RootLayout({
@@ -51,10 +56,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sora.variable}`}
+      className={`${inter.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
-      <body className="noise antialiased">{children}</body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

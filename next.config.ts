@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@libsql/client", "libsql"],
+  async redirects() {
+    return [
+      { source: "/services/web-apps", destination: "/services/web-applications", permanent: true },
+      { source: "/services/ui-ux", destination: "/services", permanent: true },
+      { source: "/services/ecommerce", destination: "/services", permanent: true },
+      { source: "/services/cloud-devops", destination: "/services", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
