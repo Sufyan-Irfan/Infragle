@@ -14,7 +14,7 @@ export default function Hero() {
             Digital Product &amp; Development Studio
           </p>
 
-          <h1 className="font-display mt-7 text-[2.6rem] leading-[1.03] font-semibold tracking-tight text-white sm:text-[3.2rem] lg:text-[3.05rem] xl:text-[3.7rem]">
+          <h1 className="font-display mt-7 text-[2.3rem] leading-[1.04] font-semibold tracking-tight text-white sm:text-[3.2rem] lg:text-[3.05rem] xl:text-[3.7rem]">
             <span className="hero-line">
               <span style={{ animationDelay: "80ms" }}>We turn ambitious</span>
             </span>
