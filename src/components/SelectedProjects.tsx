@@ -1,268 +1,446 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, Check, Maximize2, X } from "lucide-react";
 import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
-
-type FilterTab = "All" | "Websites" | "Web & Mobile Apps" | "AI & Data";
+import ProjectMockupFrame from "./ProjectMockupFrame";
+import ArchitectureMockupFrame from "./ArchitectureMockupFrame";
+import { projectsData, type FilterTab, type ProjectRecord } from "@/data/projects";
 
 const filterTabs: FilterTab[] = ["All", "Websites", "Web & Mobile Apps", "AI & Data"];
 
-function SloventMockup() {
-  return (
-    <div className="overflow-hidden rounded-xl border border-line bg-surface p-4">
-      <div className="rounded-lg border border-line bg-card p-3 shadow-xs">
-        <div className="flex items-center justify-between border-b border-line pb-2.5">
+function CustomProjectVisual({ type }: { type?: ProjectRecord["customVisual"] }) {
+  if (type === "slovent") {
+    return (
+      <div className="flex aspect-[16/10] w-full flex-col justify-between bg-[#141414] p-5 text-on-dark transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+        <div className="flex items-center justify-between border-b border-[#262626] pb-2.5">
           <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-line" />
-            <span className="h-2 w-2 rounded-full bg-line" />
-            <span className="h-2 w-2 rounded-full bg-line" />
+            <span className="h-2 w-2 rounded-full bg-[#333333]" />
+            <span className="h-2 w-2 rounded-full bg-[#333333]" />
+            <span className="h-2 w-2 rounded-full bg-[#333333]" />
           </div>
-          <span className="font-mono text-[10px] text-muted">slovent.app/venues</span>
-          <span className="rounded bg-soft px-1.5 py-0.5 text-[9px] font-semibold text-accent">
-            Hourly Booking
-          </span>
+          <span className="font-mono text-[10px] text-muted-dark">slovent.app/venues</span>
+          <span className="font-mono text-[10px] text-accent">LIVE</span>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2.5">
-          <div className="rounded-lg border border-line bg-paper p-2.5">
-            <div className="h-12 rounded-md bg-charcoal/90 p-2">
-              <span className="inline-block rounded bg-accent px-1.5 py-0.5 text-[8px] font-semibold text-white">
-                Confirmed
-              </span>
+        <div className="my-auto grid grid-cols-2 gap-3 py-4">
+          <div className="rounded-lg border border-[#262626] bg-[#1A1A1A] p-3">
+            <span className="inline-block rounded bg-soft-dark px-2 py-0.5 font-mono text-[9px] text-accent">
+              HOURLY SLOT
+            </span>
+            <div className="mt-3 h-2 w-3/4 rounded bg-on-dark/80" />
+            <div className="mt-1.5 h-1.5 w-1/2 rounded bg-[#333333]" />
+            <div className="mt-4 flex items-center justify-between border-t border-[#262626] pt-2.5 font-mono text-[10px]">
+              <span className="text-muted-dark">10:00–14:00</span>
+              <span className="text-on-dark">Confirmed</span>
             </div>
-            <div className="mt-2 h-2 w-3/4 rounded-full bg-charcoal/80" />
-            <div className="mt-1 h-1.5 w-1/2 rounded-full bg-line" />
           </div>
-          <div className="rounded-lg border border-line bg-paper p-2.5">
-            <div className="h-12 rounded-md bg-surface p-2">
-              <span className="inline-block rounded border border-line bg-card px-1.5 py-0.5 text-[8px] font-semibold text-ink">
-                10:00 – 14:00
-              </span>
-            </div>
-            <div className="mt-2 h-2 w-2/3 rounded-full bg-charcoal/80" />
-            <div className="mt-1 h-1.5 w-1/2 rounded-full bg-line" />
+          <div className="rounded-lg border border-[#262626] bg-[#1A1A1A] p-3">
+            <span className="inline-block rounded bg-[#262626] px-2 py-0.5 font-mono text-[9px] text-muted-dark">
+              HOST CONSOLE
+            </span>
+            <div className="mt-3 h-2 w-2/3 rounded bg-on-dark/80" />
+            <div className="mt-1.5 h-1.5 w-3/5 rounded bg-[#333333]" />
+            <div className="mt-4 h-5 w-full rounded bg-accent/90" />
           </div>
         </div>
       </div>
-    </div>
-  );
-}
+    );
+  }
 
-function RmiMockup() {
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-surface p-4">
-      <div className="flex items-end gap-2.5">
-        <div className="flex-1 rounded-lg border border-line bg-card p-3 shadow-xs">
-          <div className="flex items-center justify-between border-b border-line pb-2">
-            <span className="text-[9px] font-bold tracking-wider text-ink uppercase">RMI Surfaces</span>
-            <span className="h-1.5 w-10 rounded-full bg-line" />
-          </div>
-          <div className="mt-3 h-14 rounded-md bg-charcoal p-2.5 text-on-dark">
-            <div className="h-2 w-2/3 rounded-full bg-on-dark/85" />
-            <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-on-dark/35" />
-            <div className="mt-2.5 h-3.5 w-14 rounded-xs bg-accent" />
-          </div>
-          <div className="mt-2.5 grid grid-cols-3 gap-1.5">
-            <div className="h-6 rounded bg-surface" />
-            <div className="h-6 rounded bg-surface" />
-            <div className="h-6 rounded bg-surface" />
-          </div>
-        </div>
-        <div className="w-16 shrink-0 rounded-xl border border-line bg-card p-2 shadow-xs">
-          <div className="mx-auto h-1 w-5 rounded-full bg-line" />
-          <div className="mt-2 h-10 rounded bg-charcoal" />
-          <div className="mt-1.5 h-1.5 w-full rounded bg-surface" />
-          <div className="mt-1.5 h-3 w-full rounded bg-accent" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function AiDataMockup() {
-  return (
-    <div className="overflow-hidden rounded-xl border border-line bg-surface p-4">
-      <div className="rounded-lg border border-dark-line bg-charcoal p-3 text-on-dark shadow-xs">
-        <div className="flex items-center justify-between border-b border-dark-line pb-2">
-          <span className="font-mono text-[10px] text-muted-dark">pipeline://etl-agent</span>
-          <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-accent">
+    <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#ECECEE] p-5 transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+      <div className="grid w-full max-w-[340px] grid-cols-[1fr_104px] items-end gap-3">
+        <div className="rounded-lg border border-[#E5E5E5] bg-white p-3.5 shadow-sm">
+          <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
+            <span className="font-mono text-[9px] text-muted uppercase">Dispatch Portal</span>
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Active
-          </span>
+          </div>
+          <div className="mt-3 space-y-2">
+            <div className="h-2 w-3/4 rounded bg-charcoal/85" />
+            <div className="h-1.5 w-1/2 rounded bg-[#E5E5E5]" />
+            <div className="grid grid-cols-2 gap-2 pt-2">
+              <div className="h-8 rounded border border-[#E5E5E5] bg-[#FAFAFA]" />
+              <div className="h-8 rounded border border-[#E5E5E5] bg-[#FAFAFA]" />
+            </div>
+          </div>
         </div>
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <div className="flex-1 rounded-md border border-dark-line bg-dark-card p-2 text-center">
-            <p className="text-[8px] text-muted-dark uppercase">Ingest</p>
-            <p className="font-display mt-0.5 text-[11px] font-semibold text-on-dark">CRM / API</p>
-          </div>
-          <span className="h-px w-4 bg-accent" />
-          <div className="flex-1 rounded-md border border-accent/60 bg-soft-dark p-2 text-center">
-            <p className="text-[8px] text-accent uppercase">LLM Router</p>
-            <p className="font-display mt-0.5 text-[11px] font-semibold text-on-dark">99.4% Acc</p>
-          </div>
-          <span className="h-px w-4 bg-accent" />
-          <div className="flex-1 rounded-md border border-dark-line bg-dark-card p-2 text-center">
-            <p className="text-[8px] text-muted-dark uppercase">Warehouse</p>
-            <p className="font-display mt-0.5 text-[11px] font-semibold text-on-dark">Live Sync</p>
-          </div>
+        <div className="rounded-xl border border-[#262626] bg-[#141414] p-2.5 text-on-dark">
+          <div className="mx-auto mb-2 h-1 w-6 rounded-full bg-[#333333]" />
+          <div className="h-10 rounded bg-[#1A1A1A]" />
+          <div className="mt-2 h-4 rounded bg-accent" />
         </div>
       </div>
     </div>
   );
 }
 
-type ClientProject = {
-  slug: string;
-  title: string;
-  category: Exclude<FilterTab, "All">;
-  tag: string;
-  problem: string;
-  outcome: string;
-  href: string;
-  mockup: React.ReactNode;
-};
+function CaseStudyModal({
+  study,
+  onClose,
+}: {
+  study: ProjectRecord | null;
+  onClose: () => void;
+}) {
+  const [expandedArch, setExpandedArch] = useState(false);
 
-const clientProjects: ClientProject[] = [
-  {
-    slug: "slovent",
-    title: "SLOVENT",
-    category: "Web & Mobile Apps",
-    tag: "Space Booking Marketplace",
-    problem: "Studios and venue hosts managed hourly bookings manually over calls and DMs.",
-    outcome:
-      "Launched a full-stack marketplace with real-time slot discovery, host confirmation flows, and an admin console.",
-    href: "/projects/slovent",
-    mockup: <SloventMockup />,
-  },
-  {
-    slug: "rmi-surfaces",
-    title: "RMI Surfaces",
-    category: "Websites",
-    tag: "Brand & Catalog Website",
-    problem: "Outdated web presence failed to present architectural tiles, materials, and showroom details.",
-    outcome:
-      "Delivered a fast, responsive Next.js showcase engineered for mobile discovery and direct showroom inquiries.",
-    href: "/projects/rmi-surfaces",
-    mockup: <RmiMockup />,
-  },
-  {
-    slug: "ops-ai-pipeline",
-    title: "Autonomous Ops & Data Pipeline",
-    category: "AI & Data",
-    tag: "AI Agents & Data Engineering",
-    problem: "Operations teams spent hours manually triaging inbound records across disconnected tools.",
-    outcome:
-      "Built an automated LLM routing and ETL sync pipeline cutting manual triage time by over 70%.",
-    href: "/services/ai-automation",
-    mockup: <AiDataMockup />,
-  },
-];
+  useEffect(() => {
+    setExpandedArch(false);
+    if (!study) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setExpandedArch((isExpanded) => {
+          if (isExpanded) return false;
+          onClose();
+          return false;
+        });
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [study, onClose]);
 
+  if (!study || typeof document === "undefined") return null;
+
+  return createPortal(
+    <>
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-charcoal/75 p-4 backdrop-blur-xs sm:p-6"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-study-title"
+        onClick={onClose}
+      >
+        <div
+          className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E5E5E5] bg-white p-6 text-ink shadow-2xl sm:p-8"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-start justify-between gap-4 border-b border-[#E5E5E5] pb-5">
+            <div>
+              <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
+                {study.category} · {study.industry}
+              </p>
+              <h3
+                id="case-study-title"
+                className="font-display mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
+              >
+                {study.title}
+              </h3>
+              <p className="mt-2 text-sm font-medium text-muted">{study.outcome}</p>
+            </div>
+            <button
+              type="button"
+              aria-label="Close case study"
+              onClick={onClose}
+              className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-ink transition hover:border-charcoal"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* Expandable Architecture Diagram preview inside modal */}
+          {study.architecture && (
+            <div className="mt-6">
+              <div className="overflow-hidden rounded-xl border border-[#262626]">
+                <ArchitectureMockupFrame
+                  src={study.architecture.src}
+                  alt={study.architecture.alt}
+                  label={study.architecture.label}
+                  expandable
+                  onExpand={() => setExpandedArch(true)}
+                />
+              </div>
+              <div className="mt-2.5 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setExpandedArch(true)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs font-semibold text-accent transition hover:text-accent-hover"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                  Click to Expand Architecture
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div className="mt-6 space-y-6">
+            <div>
+              <h4 className="font-mono text-xs font-semibold tracking-[0.16em] text-accent uppercase">
+                01 / The Challenge
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-muted sm:text-[15px]">
+                {study.challenge}
+              </p>
+            </div>
+
+            <div className="border-t border-[#E5E5E5] pt-5">
+              <h4 className="font-mono text-xs font-semibold tracking-[0.16em] text-accent uppercase">
+                02 / Our Approach
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-muted sm:text-[15px]">
+                {study.approach}
+              </p>
+            </div>
+
+            <div className="border-t border-[#E5E5E5] pt-5">
+              <h4 className="font-mono text-xs font-semibold tracking-[0.16em] text-accent uppercase">
+                03 / Key Deliverables
+              </h4>
+              <ul className="mt-3 space-y-2.5">
+                {study.deliverables.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-ink/85"
+                  >
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="border-t border-[#E5E5E5] pt-5">
+              <h4 className="font-mono text-xs font-semibold tracking-[0.16em] text-accent uppercase">
+                04 / Tech Stack
+              </h4>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {study.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-medium text-ink"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E5E5] pt-5">
+            <Link href="/contact" onClick={onClose} className="btn btn-primary">
+              Start a Similar Project
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            {study.pageHref && (
+              <Link
+                href={study.pageHref}
+                onClick={onClose}
+                className="text-sm font-semibold text-muted transition hover:text-accent"
+              >
+                Open Full Case Study Page →
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Fullscreen Architecture Lightbox */}
+      {expandedArch && study.architecture && (
+        <div
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-[#0E0E0E]/92 p-4 backdrop-blur-sm sm:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${study.title} full architecture diagram`}
+          onClick={() => setExpandedArch(false)}
+        >
+          <div
+            className="flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#141414] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#262626] px-4 py-3 sm:px-6">
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-accent uppercase">
+                  {study.architecture.label}
+                </p>
+                <p className="font-display truncate text-sm font-semibold text-on-dark sm:text-base">
+                  {study.title} — {study.industry}
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close expanded architecture"
+                onClick={() => setExpandedArch(false)}
+                className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-[#262626] bg-[#1A1A1A] text-on-dark transition hover:border-accent hover:text-accent"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-auto bg-white p-3 sm:p-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={study.architecture.src}
+                alt={study.architecture.alt}
+                className="mx-auto max-h-[80dvh] w-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </>,
+    document.body
+  );
+}
+
+function CaseStudyCard({
+  project,
+  onSelect,
+}: {
+  project: ProjectRecord;
+  onSelect: (study: ProjectRecord) => void;
+}) {
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white transition-colors duration-300 hover:border-accent/40">
+      <div className="overflow-hidden border-b border-[#E5E5E5]">
+        {project.architecture ? (
+          <ArchitectureMockupFrame
+            src={project.architecture.src}
+            alt={project.architecture.alt}
+            label={project.architecture.label}
+          />
+        ) : project.image ? (
+          <ProjectMockupFrame
+            src={project.image.src}
+            alt={project.image.alt}
+            url={project.image.url}
+            backdrop={project.image.backdrop ?? "light"}
+            cropClassName={project.image.cropClassName}
+          />
+        ) : (
+          <CustomProjectVisual type={project.customVisual} />
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between p-6">
+        <div>
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
+            <span className="text-accent">{project.category}</span>
+            <span className="text-[#D4D4D8]">/</span>
+            <span className="text-muted">{project.industry}</span>
+          </div>
+          <h3 className="font-display mt-2 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+            {project.title}
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed font-medium text-ink/85 sm:text-[15px]">
+            {project.outcome}
+          </p>
+        </div>
+
+        <div className="mt-5 border-t border-[#E5E5E5] pt-4">
+          <button
+            type="button"
+            onClick={() => onSelect(project)}
+            className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent"
+          >
+            View Case Study
+            <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-1" />
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Homepage section: 2 top client websites + 2 Data Engineering case studies in a balanced 2x2 grid.
+ */
 export default function SelectedProjects() {
+  const [selectedStudy, setSelectedStudy] = useState<ProjectRecord | null>(null);
+  const featured = projectsData.filter((p) => p.featured).slice(0, 4);
+
+  return (
+    <section id="projects" className="border-t border-[#E5E5E5] bg-[#F4F4F5] py-20 sm:py-24">
+      <div className="container-x">
+        <Reveal>
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+              02 / SELECTED WORK
+            </p>
+            <h2 className="font-display mt-3.5 text-[2rem] leading-[1.08] font-semibold tracking-tight text-ink sm:text-[2.5rem] lg:text-[2.85rem]">
+              Client Projects &amp; Case Studies
+            </h2>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7">
+          {featured.map((project) => (
+            <CaseStudyCard
+              key={project.id}
+              project={project}
+              onSelect={setSelectedStudy}
+            />
+          ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link href="/projects" className="btn btn-primary">
+            View All Projects &amp; Case Studies
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+
+      <CaseStudyModal study={selectedStudy} onClose={() => setSelectedStudy(null)} />
+    </section>
+  );
+}
+
+/**
+ * Full /projects library with category filter tabs and Case Study modal.
+ */
+export function ProjectsLibrary() {
   const [activeTab, setActiveTab] = useState<FilterTab>("All");
+  const [selectedStudy, setSelectedStudy] = useState<ProjectRecord | null>(null);
 
   const visible =
     activeTab === "All"
-      ? clientProjects
-      : clientProjects.filter((p) => p.category === activeTab);
+      ? projectsData
+      : projectsData.filter((p) => p.category === activeTab);
 
   return (
-    <section id="projects" className="border-t border-line bg-paper py-20 sm:py-28">
-      <div className="container-x">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <Reveal>
-            <SectionHeading
-              eyebrow="02 — Client Delivery"
-              title={
-                <>
-                  Selected <span className="text-accent">Projects.</span>
-                </>
-              }
-              description="Production websites, applications, and AI systems engineered for measurable business outcomes."
-            />
-          </Reveal>
-          <Reveal delay={80}>
-            <Link href="/projects" className="btn btn-outline">
-              All Case Studies
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Reveal>
-        </div>
-
-        {/* Sleek pill filter tabs */}
-        <div
-          className="mt-10 flex flex-wrap items-center gap-2"
-          role="tablist"
-          aria-label="Filter projects by category"
-        >
-          {filterTabs.map((tab) => {
-            const isActive = activeTab === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveTab(tab)}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
-                  isActive
-                    ? "border-charcoal bg-charcoal text-on-dark"
-                    : "border-line bg-card text-muted hover:border-accent/50 hover:text-ink"
-                }`}
-              >
-                {tab}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Project cards grid */}
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visible.map((project) => (
-            <article
-              key={project.slug}
-              className="card-lift group flex h-full flex-col justify-between rounded-2xl border border-line bg-card p-5 transition-colors hover:border-accent/40 sm:p-6"
+    <>
+      <div
+        className="flex flex-wrap items-center gap-2"
+        role="tablist"
+        aria-label="Filter projects by category"
+      >
+        {filterTabs.map((tab) => {
+          const isActive = activeTab === tab;
+          return (
+            <button
+              key={tab}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveTab(tab)}
+              className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                isActive
+                  ? "border-[#141414] bg-[#141414] text-on-dark"
+                  : "border-[#E5E5E5] bg-white text-muted hover:border-accent/50 hover:text-ink"
+              }`}
             >
-              <div>
-                {project.mockup}
-
-                <div className="mt-5 flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase">
-                  <span className="text-accent">{project.category}</span>
-                  <span className="h-px w-4 bg-line" />
-                  <span className="truncate text-muted">{project.tag}</span>
-                </div>
-
-                <h3 className="font-display mt-2.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-                  {project.title}
-                </h3>
-
-                <dl className="mt-4 space-y-2.5 text-sm leading-relaxed">
-                  <div>
-                    <dt className="inline font-semibold text-ink">Problem: </dt>
-                    <dd className="inline text-muted">{project.problem}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline font-semibold text-ink">Outcome: </dt>
-                    <dd className="inline text-muted">{project.outcome}</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div className="mt-6 border-t border-line pt-4">
-                <Link
-                  href={project.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-accent"
-                >
-                  View Case Study
-                  <ArrowUpRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+              {tab}
+            </button>
+          );
+        })}
       </div>
-    </section>
+
+      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7">
+        {visible.map((project) => (
+          <CaseStudyCard
+            key={project.id}
+            project={project}
+            onSelect={setSelectedStudy}
+          />
+        ))}
+      </div>
+
+      <CaseStudyModal study={selectedStudy} onClose={() => setSelectedStudy(null)} />
+    </>
   );
 }

@@ -58,11 +58,19 @@ export const services = [
   },
   {
     slug: "mobile-apps",
-    title: "Mobile Application Development",
+    title: "Mobile App Development",
     shortTitle: "Mobile apps",
     description:
       "Build intuitive mobile experiences for modern businesses and digital products.",
     points: ["iOS & Android", "React Native", "Push notifications", "Store release"],
+  },
+  {
+    slug: "data-cloud",
+    title: "Data & Cloud Engineering",
+    shortTitle: "Data & cloud",
+    description:
+      "Scalable data pipelines, modern cloud warehouses, and resilient infrastructure built for uptime.",
+    points: ["ETL/ELT Pipelines", "Snowflake & Fabric", "AWS & Azure", "Cloud Architecture"],
   },
 ] as const;
 

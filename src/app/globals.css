@@ -500,6 +500,20 @@ body {
   animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes panel-snap-in {
+  from {
+    opacity: 0.86;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.panel-snap {
+  animation: panel-snap-in 0.15s ease-out both;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(14px);

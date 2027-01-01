@@ -1,39 +1,34 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
-import ProjectGrid from "@/components/ProjectGrid";
+import { ProjectsLibrary } from "@/components/SelectedProjects";
 import CtaBand from "@/components/CtaBand";
-import { getProjects } from "@/lib/db";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Our Work",
+  title: "Projects & Case Studies",
   description:
-    "Selected work by Infragle: Finventory accounting platform, SLOVENT booking marketplace, HaalChaal AI voice concept and the RMI Surfaces website.",
+    "Explore Infragle's portfolio of custom web platforms, mobile apps, AI agents, and cloud data engineering case studies.",
 };
 
-export default async function ProjectsPage() {
-  const projects = await getProjects();
-
+export default function ProjectsPage() {
   return (
     <main className="page-enter">
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },
-          { href: "/projects", label: "Our Work" },
+          { href: "/projects", label: "Projects" },
         ]}
-        eyebrow="Our Work"
+        eyebrow="Selected Work"
         title={
           <>
-            Selected work. <span className="text-accent">Real solutions.</span>
+            Client Projects &amp; <span className="text-accent">Case Studies.</span>
           </>
         }
-        description="A curated look at the products and websites we have designed and developed. Each project is labelled as a product, a prototype or a client project."
+        description="Production platforms, websites, mobile applications, and AI & data systems engineered for measurable business impact."
       />
 
-      <section className="py-16 sm:py-24">
+      <section className="bg-[#F4F4F5] py-16 sm:py-24">
         <div className="container-x">
-          <ProjectGrid projects={projects} />
+          <ProjectsLibrary />
         </div>
       </section>
 

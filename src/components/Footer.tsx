@@ -1,7 +1,15 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { InfragleLogo } from "./InfragleLogo";
-import { navLinks, services, site } from "@/lib/site";
+import { navLinks, site } from "@/lib/site";
+
+const footerServices = [
+  { href: "/services/web-development", label: "Web Development" },
+  { href: "/services/web-applications", label: "Web Apps & SaaS" },
+  { href: "/services/mobile-apps", label: "Mobile App Development" },
+  { href: "/services/ai-automation", label: "AI Agents & Automation" },
+  { href: "/services/data-cloud", label: "Data & Cloud Engineering" },
+] as const;
 
 function LinkedInIcon() {
   return (
@@ -58,13 +66,13 @@ export default function Footer() {
           <div>
             <h4 className="text-xs font-semibold tracking-[0.16em] text-muted-dark uppercase">Services</h4>
             <ul className="mt-4 space-y-2.5">
-              {services.map((s) => (
-                <li key={s.slug}>
+              {footerServices.map((s) => (
+                <li key={s.href}>
                   <Link
-                    href={`/services/${s.slug}`}
+                    href={s.href}
                     className="text-sm text-on-dark/80 transition hover:text-on-dark"
                   >
-                    {s.title}
+                    {s.label}
                   </Link>
                 </li>
               ))}

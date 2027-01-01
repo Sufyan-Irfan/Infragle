@@ -1,108 +1,43 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
+import ProjectMockupFrame from "./ProjectMockupFrame";
+import { productsData, type ProductRecord } from "@/data/products";
 
-function FinventoryMockup() {
+function HaalChaalFrame() {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-dark-line bg-charcoal p-4 sm:p-5">
-      <div
-        className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full bg-accent/15 blur-2xl"
-        aria-hidden="true"
-      />
-      {/* Browser chrome */}
-      <div className="relative flex items-center justify-between border-b border-dark-line pb-3">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-dark-line" />
-          <span className="h-2 w-2 rounded-full bg-dark-line" />
-          <span className="h-2 w-2 rounded-full bg-dark-line" />
-        </div>
-        <span className="rounded border border-dark-line bg-dark-card px-2.5 py-0.5 font-mono text-[10px] text-muted-dark">
-          app.finventory.io/ledgers
-        </span>
-        <span className="text-[10px] font-medium text-accent">Multi-Entity</span>
-      </div>
-
-      {/* Dashboard body */}
-      <div className="relative mt-4 grid grid-cols-[44px_1fr] gap-3 sm:grid-cols-[88px_1fr]">
-        <div className="space-y-2 rounded-lg border border-dark-line bg-dark-card/60 p-2">
-          <div className="h-2 w-full rounded bg-accent/80" />
-          <div className="h-2 w-4/5 rounded bg-dark-line" />
-          <div className="h-2 w-3/4 rounded bg-dark-line" />
-          <div className="h-2 w-4/5 rounded bg-dark-line" />
-        </div>
-        <div className="space-y-3">
-          <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-lg border border-dark-line bg-dark-card p-2.5">
-              <p className="text-[9px] text-muted-dark uppercase">Net Ledger</p>
-              <p className="font-display mt-1 text-xs font-semibold text-on-dark sm:text-sm">$482.4k</p>
-            </div>
-            <div className="rounded-lg border border-dark-line bg-dark-card p-2.5">
-              <p className="text-[9px] text-muted-dark uppercase">Vouchers</p>
-              <p className="font-display mt-1 text-xs font-semibold text-on-dark sm:text-sm">1,284</p>
-            </div>
-            <div className="rounded-lg border border-dark-line bg-dark-card p-2.5">
-              <p className="text-[9px] text-muted-dark uppercase">Entities</p>
-              <p className="font-display mt-1 text-xs font-semibold text-accent sm:text-sm">12 Active</p>
-            </div>
+    <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#141414] p-5 sm:p-8">
+      <div className="w-full max-w-[300px] rounded-2xl border border-[#262626] bg-[#1A1A1A] p-4 transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:p-5">
+        <div className="flex items-center justify-between border-b border-[#262626] pb-3">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-accent" />
+            <span className="font-mono text-[11px] font-semibold tracking-wider text-on-dark uppercase">
+              HaalChaal Voice
+            </span>
           </div>
-
-          {/* Ledger bar graph */}
-          <div className="rounded-lg border border-dark-line bg-dark-card/80 p-3">
-            <div className="flex items-end justify-between gap-1.5 pt-2">
-              {[32, 46, 38, 58, 52, 72, 66, 84, 78, 92].map((h, idx) => (
-                <span
-                  key={idx}
-                  className={`w-full rounded-t-xs ${idx >= 7 ? "bg-accent" : "bg-dark-line"}`}
-                  style={{ height: `${Math.round(h * 0.55)}px` }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function HaalChaalMockup() {
-  return (
-    <div className="relative flex items-center justify-center overflow-hidden rounded-xl border border-dark-line bg-charcoal px-5 py-5">
-      <div
-        className="pointer-events-none absolute top-1/2 left-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-2xl"
-        aria-hidden="true"
-      />
-      {/* Sleek phone frame */}
-      <div className="relative w-[220px] rounded-[1.6rem] border border-dark-line bg-dark-card p-3.5 shadow-2xl">
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-dark-line" />
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] font-semibold tracking-wider text-on-dark uppercase">
-            HaalChaal AI
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-soft-dark px-2 py-0.5 text-[9px] font-semibold text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Calling
-          </span>
+          <span className="font-mono text-[10px] text-accent">ACTIVE CALL</span>
         </div>
 
-        {/* Voice waveform */}
-        <div className="mt-3.5 flex h-12 items-center justify-center gap-1 rounded-xl border border-dark-line bg-charcoal px-3">
-          {[14, 24, 34, 20, 38, 28, 18, 32, 22, 14].map((h, idx) => (
+        <div className="mt-4 flex h-14 items-center justify-center gap-1.5 rounded-lg border border-[#262626] bg-[#141414] px-4">
+          {[14, 24, 38, 20, 42, 30, 18, 36, 26, 16, 28, 14].map((h, idx) => (
             <span
               key={idx}
-              className={`w-1 rounded-full ${idx % 2 === 0 ? "bg-accent" : "bg-on-dark/30"}`}
+              className={`w-1 rounded-full ${idx % 3 === 0 ? "bg-accent" : "bg-on-dark/25"}`}
               style={{ height: `${h}px` }}
             />
           ))}
         </div>
 
-        {/* Family summary alert */}
-        <div className="mt-3 rounded-lg border border-dark-line bg-charcoal p-2.5">
-          <p className="text-[9px] font-semibold tracking-wider text-accent uppercase">
-            Daily Check-In Summary
-          </p>
-          <p className="mt-1 text-[10px] leading-snug text-muted-dark">
-            Morning call completed · Medication confirmed · Family notified
+        <div className="mt-4 space-y-2 rounded-lg border border-[#262626] bg-[#141414] p-3">
+          <div className="flex items-center justify-between font-mono text-[10px]">
+            <span className="text-muted-dark">CHECK-IN SUMMARY</span>
+            <span className="text-accent">DELIVERED</span>
+          </div>
+          <p className="text-xs leading-relaxed text-on-dark/80">
+            Scheduled morning call completed. Medication confirmed and family digest sent.
           </p>
         </div>
       </div>
@@ -110,99 +45,164 @@ function HaalChaalMockup() {
   );
 }
 
-const proprietaryProducts = [
-  {
-    name: "Finventory",
-    status: "Live Product",
-    valueProp:
-      "Multi-company accounting and financial operations platform for vouchers, ledgers, cash flow, and automated reporting.",
-    tags: ["Multi-Entity SaaS", "Role-Based Access", "Financial Reporting", "Node.js & SQL"],
-    ctaLabel: "Explore Product",
-    ctaHref: "/projects/finventory",
-    mockup: <FinventoryMockup />,
-  },
-  {
-    name: "HaalChaal",
-    status: "In Beta",
-    valueProp:
-      "Autonomous AI voice companion that runs scheduled check-in calls for elderly parents and delivers instant family summaries.",
-    tags: ["AI Voice Agent", "LLM Summaries", "Automated Alerts", "Cross-Time-Zone"],
-    ctaLabel: "Request Demo",
-    ctaHref: "/contact",
-    mockup: <HaalChaalMockup />,
-  },
-] as const;
+function AgentMeshFrame() {
+  return (
+    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#141414] p-5 text-on-dark sm:p-6">
+      <div className="flex items-center justify-between border-b border-[#262626] pb-3">
+        <span className="font-mono text-[10px] tracking-wider text-muted-dark">
+          infragle-studio://agent-mesh
+        </span>
+        <span className="font-mono text-[10px] text-accent">EARLY ACCESS</span>
+      </div>
+      <div className="my-auto grid grid-cols-3 gap-3 py-4 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+        <div className="rounded-lg border border-[#262626] bg-[#1A1A1A] p-3">
+          <p className="font-mono text-[9px] text-muted-dark uppercase">Triggers</p>
+          <p className="font-display mt-1.5 text-sm font-semibold text-on-dark">Webhooks &amp; SQL</p>
+          <div className="mt-3 h-1.5 w-3/4 rounded bg-[#262626]" />
+        </div>
+        <div className="rounded-lg border border-accent/60 bg-soft-dark p-3">
+          <p className="font-mono text-[9px] text-accent uppercase">Orchestrator</p>
+          <p className="font-display mt-1.5 text-sm font-semibold text-on-dark">Multi-Agent</p>
+          <div className="mt-3 h-1.5 w-full rounded bg-accent" />
+        </div>
+        <div className="rounded-lg border border-[#262626] bg-[#1A1A1A] p-3">
+          <p className="font-mono text-[9px] text-muted-dark uppercase">Observability</p>
+          <p className="font-display mt-1.5 text-sm font-semibold text-on-dark">Audit Logs</p>
+          <div className="mt-3 h-1.5 w-2/3 rounded bg-[#262626]" />
+        </div>
+      </div>
+      <div className="flex items-center justify-between border-t border-[#262626] pt-3 font-mono text-[10px] text-muted-dark">
+        <span>ZERO-TRUST EXECUTION</span>
+        <span className="text-on-dark">Q2 RELEASE</span>
+      </div>
+    </div>
+  );
+}
+
+function ProductVisual({ product }: { product: ProductRecord }) {
+  if (product.image) {
+    return (
+      <div className="overflow-hidden rounded-xl border border-[#262626]">
+        <ProjectMockupFrame
+          src={product.image.src}
+          alt={product.image.alt}
+          url={product.image.url}
+          backdrop="dashboard"
+          cropClassName={product.image.cropClassName}
+        />
+      </div>
+    );
+  }
+  if (product.customVisual === "haalchaal") return <HaalChaalFrame />;
+  return <AgentMeshFrame />;
+}
 
 export default function Products() {
-  return (
-    <section
-      id="products"
-      className="dark-section relative overflow-hidden border-t border-dark-line py-20 sm:py-28"
-    >
-      <div className="hero-grid-dark pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_25%_0%,#000_10%,transparent_72%)]" />
+  const [activeId, setActiveId] = useState<string>(productsData[0].id);
+  const active = productsData.find((p) => p.id === activeId) ?? productsData[0];
 
-      <div className="container-x relative">
+  return (
+    <section id="products" className="bg-[#FAFAFA] py-20 text-ink sm:py-24">
+      <div className="container-x">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
-            <SectionHeading
-              dark
-              eyebrow="01 — Proprietary Software"
-              title={
-                <>
-                  Our <span className="text-accent">Products.</span>
-                </>
-              }
-              description="Alongside client engineering, Infragle designs, builds, and operates proprietary software products—giving our partners battle-tested product ownership."
-            />
+            <div className="max-w-xl">
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+                01 / OUR PRODUCTS
+              </p>
+              <h2 className="font-display mt-3.5 text-[2rem] leading-[1.08] font-semibold tracking-tight text-ink sm:text-[2.5rem] lg:text-[2.85rem]">
+                Proprietary Software Built by Infragle
+              </h2>
+            </div>
           </Reveal>
-        </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {proprietaryProducts.map((product, i) => (
-            <Reveal key={product.name} delay={i * 80}>
-              <article className="card-lift group flex h-full flex-col justify-between rounded-2xl border border-dark-line bg-dark-card p-6 transition-colors hover:border-accent/50 sm:p-7">
-                <div>
-                  {product.mockup}
-
-                  <div className="mt-6 flex items-center justify-between gap-3">
-                    <h3 className="font-display text-2xl font-semibold tracking-tight text-on-dark sm:text-[1.75rem]">
-                      {product.name}
-                    </h3>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-soft-dark px-3 py-1 text-[11px] font-semibold text-accent">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      {product.status}
-                    </span>
-                  </div>
-
-                  <p className="mt-3 text-sm leading-relaxed text-muted-dark sm:text-[15px]">
-                    {product.valueProp}
-                  </p>
-
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {product.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-dark-line bg-charcoal px-2.5 py-1 text-[11px] font-medium text-muted-dark"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-7 border-t border-dark-line pt-5">
-                  <Link
-                    href={product.ctaHref}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-on-dark transition-colors hover:text-accent"
+          {/* Compact Pill Tabs */}
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="tablist"
+            aria-label="Proprietary products"
+          >
+            {productsData.map((p) => {
+              const isActive = p.id === active.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveId(p.id)}
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-150 sm:text-sm ${
+                    isActive
+                      ? "border-[#141414] bg-[#141414] text-on-dark"
+                      : "border-[#E5E5E5] bg-white text-muted hover:border-accent/50 hover:text-ink"
+                  }`}
+                >
+                  <span
+                    className={`font-mono text-[11px] ${
+                      isActive ? "text-[#C84B17]" : "text-muted/70"
+                    }`}
                   >
-                    {product.ctaLabel}
-                    <ArrowUpRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                    {p.num}
+                  </span>
+                  <span>{p.tabLabel}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
+
+        {/* Single High-Impact Spotlight Card */}
+        <article
+          key={active.id}
+          className="panel-snap group mt-10 grid items-center gap-8 overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 lg:grid-cols-[1.22fr_1fr] lg:gap-10 lg:p-8"
+        >
+          <div>
+            <ProductVisual product={active} />
+          </div>
+
+          <div className="flex flex-col justify-center">
+            <div className="flex flex-wrap items-center gap-3">
+              <h3 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-[2rem]">
+                {active.name}
+              </h3>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase ${
+                  active.statusLive
+                    ? "border-accent/25 bg-[#FFF3ED] text-accent"
+                    : "border-[#E5E5E5] bg-[#F4F4F5] text-muted"
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    active.statusLive ? "bg-accent" : "bg-muted"
+                  }`}
+                />
+                {active.status}
+              </span>
+            </div>
+
+            <p className="mt-4 text-base leading-relaxed text-muted">{active.valueProp}</p>
+
+            <ul className="mt-6 space-y-2.5 border-t border-[#E5E5E5] pt-5">
+              {active.capabilities.map((cap) => (
+                <li
+                  key={cap}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-ink/85"
+                >
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  <span>{cap}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-7">
+              <Link href={active.ctaHref} className="btn btn-primary">
+                {active.ctaLabel}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   );

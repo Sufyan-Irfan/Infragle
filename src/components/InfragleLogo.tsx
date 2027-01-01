@@ -39,6 +39,7 @@ export function InfragleIcon({ className = "h-8 w-8", variant = "light" }: IconP
  */
 export function InfragleLogo({ variant = "light", className = "h-6 w-auto sm:h-7" }: LogoProps) {
   const letterFill = variant === "dark" ? "#FAFAFA" : "#141414";
+  const accentRightLegFill = variant === "dark" ? "#FAFAFA" : "#C84B17";
 
   return (
     <svg
@@ -68,7 +69,7 @@ export function InfragleLogo({ variant = "light", className = "h-6 w-auto sm:h-7
 
       {/* A — Signature Infragle Monogram */}
       {/* Right leg */}
-      <polygon points="223.3,6 238,6 259,62 244.7,62" fill={letterFill} />
+      <polygon points="223.3,6 238,6 259,62 244.7,62" fill={accentRightLegFill} />
       {/* Left leg */}
       <polygon points="221.3,10.3 228.6,29.3 217,62 203,62" fill="#C84B17" />
       {/* Inner chevron */}

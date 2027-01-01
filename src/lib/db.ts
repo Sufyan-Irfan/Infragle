@@ -171,7 +171,7 @@ async function seed(db: Client) {
         gradient: "from-amber-300 via-orange-500 to-rose-500",
         metric: "Live",
         metricLabel: "website",
-        image: "/projects/rmi-surfaces.jpg",
+        image: "/projects/rmi%20surfaces.jpg",
       },
     ];
 

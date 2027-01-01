@@ -1,216 +1,63 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import {
-  ClipboardList,
-  Code2,
-  PenTool,
-  Rocket,
-  Search,
-  type LucideIcon,
-} from "lucide-react";
 import Reveal from "./Reveal";
 import { processNote, processSteps } from "@/lib/site";
 
-const icons: LucideIcon[] = [Search, ClipboardList, PenTool, Code2, Rocket];
-const RING_R = 54;
-const RING_C = 2 * Math.PI * RING_R;
-
 export default function Process() {
-  const listRef = useRef<HTMLOListElement>(null);
-  const [active, setActive] = useState(0);
-  const [fill, setFill] = useState(0);
-
-  useEffect(() => {
-    let raf = 0;
-
-    const update = () => {
-      raf = 0;
-      const list = listRef.current;
-      if (!list) return;
-      const rect = list.getBoundingClientRect();
-      const anchor = window.innerHeight * 0.45;
-      const total = Math.max(1, rect.height);
-      setFill(Math.min(1, Math.max(0, (anchor - rect.top) / total)));
-
-      const items = Array.from(list.querySelectorAll<HTMLElement>("[data-step]"));
-      let current = 0;
-      items.forEach((el, i) => {
-        if (el.getBoundingClientRect().top <= anchor) current = i;
-      });
-      setActive(current);
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  const step = processSteps[active] ?? processSteps[0];
-  const ActiveIcon = icons[active] ?? Search;
-  const progress = (active + 1) / processSteps.length;
-
   return (
     <section
       id="process"
-      className="relative overflow-hidden border-t border-line bg-card py-20 text-ink sm:py-28"
+      className="border-t border-[#E5E5E5] bg-white py-20 text-ink sm:py-24"
     >
-      <div className="hero-grid pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_80%_10%,#000_10%,transparent_75%)]" />
-
-      <div className="container-x relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-        {/* Left: sticky progress panel */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
+      <div className="container-x">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
-            <span className="eyebrow">05 — Our Process</span>
-            <h2 className="font-display mt-5 max-w-xl text-[2rem] leading-[1.08] font-semibold text-ink sm:text-[2.6rem]">
-              From the first conversation to the{" "}
-              <span className="text-accent">final launch.</span>
-            </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-muted">
-              A clear path with five defined stages. You always know what is
-              happening and what comes next.
-            </p>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <div className="mt-9 flex items-center gap-5 rounded-2xl border border-line bg-paper p-5 sm:gap-6 sm:p-6">
-              {/* Progress ring */}
-              <div className="relative h-[116px] w-[116px] shrink-0 sm:h-[128px] sm:w-[128px]">
-                <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
-                  <circle
-                    cx="64"
-                    cy="64"
-                    r={RING_R}
-                    fill="none"
-                    stroke="#e5e5e5"
-                    strokeWidth="6"
-                  />
-                  <circle
-                    cx="64"
-                    cy="64"
-                    r={RING_R}
-                    fill="none"
-                    stroke="#c84b17"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    strokeDasharray={RING_C}
-                    strokeDashoffset={RING_C * (1 - progress)}
-                    style={{ transition: "stroke-dashoffset 0.6s cubic-bezier(0.22,1,0.36,1)" }}
-                  />
-                </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="font-display text-[2rem] leading-none font-semibold text-ink">
-                    {step.step}
-                  </span>
-                  <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-muted">
-                    / 0{processSteps.length}
-                  </span>
-                </div>
-              </div>
-
-              <div key={step.step} className="page-enter min-w-0">
-                <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-accent uppercase">
-                  <ActiveIcon className="h-4 w-4" />
-                  Step {step.step}
-                </span>
-                <h3 className="font-display mt-2 text-2xl font-semibold tracking-tight text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
-              </div>
+            <div className="max-w-xl">
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+                05 / HOW WE DELIVER
+              </p>
+              <h2 className="font-display mt-3.5 text-[2rem] leading-[1.08] font-semibold tracking-tight text-ink sm:text-[2.5rem] lg:text-[2.85rem]">
+                From discovery to <span className="text-accent">production launch.</span>
+              </h2>
             </div>
-
-            <p className="mt-6 border-l-2 border-accent pl-4 text-sm leading-relaxed text-muted">
+          </Reveal>
+          <Reveal delay={60}>
+            <p className="max-w-md border-l-2 border-accent pl-4 text-sm leading-relaxed text-muted">
               {processNote}
             </p>
           </Reveal>
         </div>
 
-        {/* Right: scroll-driven timeline */}
-        <ol ref={listRef} className="relative">
+        {/* Desktop: 5-step horizontal timeline bar | Mobile: compact vertical timeline */}
+        <ol className="relative mt-12 grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-5">
+          {/* Horizontal connector line on desktop */}
           <span
-            className="pointer-events-none absolute top-4 bottom-4 left-3 w-px bg-line"
+            className="pointer-events-none absolute top-[18px] right-6 left-6 hidden h-px bg-[#E5E5E5] lg:block"
             aria-hidden="true"
           />
+          {/* Vertical connector line on mobile */}
           <span
-            className="pointer-events-none absolute top-4 left-3 w-[2px] -translate-x-[0.5px] rounded-full bg-accent transition-[height] duration-200 ease-out"
-            style={{ height: `calc((100% - 32px) * ${fill})` }}
+            className="pointer-events-none absolute top-4 bottom-4 left-[17px] w-px bg-[#E5E5E5] lg:hidden"
             aria-hidden="true"
           />
 
-          {processSteps.map((s, i) => {
-            const Icon = icons[i] ?? Search;
-            const isActive = i === active;
-            const isDone = i < active;
-            return (
-              <li
-                key={s.step}
-                data-step
-                className="relative pb-8 pl-14 last:pb-0"
-              >
-                <span
-                  className={`absolute top-2.5 left-0 z-10 grid h-6 w-6 place-items-center rounded-full border-2 transition-all duration-300 ${
-                    isActive
-                      ? "scale-110 border-accent bg-accent"
-                      : isDone
-                        ? "border-accent bg-card"
-                        : "border-line bg-card"
-                  }`}
-                  aria-hidden="true"
-                >
-                  {isActive && <span className="h-2 w-2 rounded-full bg-white" />}
-                </span>
+          {processSteps.map((s) => (
+            <li
+              key={s.step}
+              className="relative flex items-start gap-4 lg:flex-col lg:gap-0"
+            >
+              <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-accent/40 bg-[#FFF3ED] font-mono text-xs font-bold text-accent">
+                {s.step}
+              </span>
 
-                <div
-                  className={`rounded-2xl border p-5 transition-all duration-500 sm:p-6 ${
-                    isActive
-                      ? "translate-x-0 border-accent/40 bg-paper shadow-sm"
-                      : "border-line bg-card"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`grid h-9 w-9 place-items-center rounded-lg transition-colors duration-300 ${
-                        isActive ? "bg-accent text-white" : "bg-soft text-accent"
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <span
-                      className={`font-display text-xs font-semibold tracking-[0.16em] uppercase transition-colors ${
-                        isActive ? "text-accent" : "text-muted"
-                      }`}
-                    >
-                      Step {s.step}
-                    </span>
-                  </div>
-                  <h3
-                    className={`font-display mt-4 text-xl font-semibold tracking-tight transition-colors sm:text-[1.4rem] ${
-                      isActive ? "text-ink" : isDone ? "text-ink/80" : "text-ink/65"
-                    }`}
-                  >
-                    {s.title}
-                  </h3>
-                  <p
-                    className={`mt-2 max-w-lg text-sm leading-relaxed transition-colors ${
-                      isActive ? "text-muted" : "text-muted/80"
-                    }`}
-                  >
-                    {s.description}
-                  </p>
-                </div>
-              </li>
-            );
-          })}
+              <div className="min-w-0 pt-0.5 lg:mt-5 lg:pt-0">
+                <h3 className="font-display text-base font-semibold tracking-tight text-ink sm:text-lg">
+                  {s.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  {s.description}
+                </p>
+              </div>
+            </li>
+          ))}
         </ol>
       </div>
     </section>

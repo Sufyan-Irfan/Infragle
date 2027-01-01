@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Bot, Database, Layers, Server, type LucideIcon } from "lucide-react";
 import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
 
 type StackGroup = {
   id: string;
@@ -60,17 +59,19 @@ export default function Technologies() {
       <div className="container-x relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
-            <SectionHeading
-              dark
-              eyebrow="05 — Enterprise Stack"
-              title={
-                <>
-                  Production-grade tools for{" "}
-                  <span className="text-accent">scalable systems.</span>
-                </>
-              }
-              description="Modern frameworks, cloud infrastructure, data platforms, and AI tooling selected for reliability and long-term maintainability."
-            />
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+                06 / TECHNOLOGY STACK
+              </p>
+              <h2 className="font-display mt-3.5 text-[2rem] leading-[1.08] font-semibold tracking-tight text-on-dark sm:text-[2.5rem] lg:text-[2.85rem]">
+                Production-grade tools for{" "}
+                <span className="text-accent">scalable systems.</span>
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-dark">
+                Modern frameworks, cloud infrastructure, data platforms, and AI tooling selected for
+                reliability and long-term maintainability.
+              </p>
+            </div>
           </Reveal>
 
           {/* Filter pills */}

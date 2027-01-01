@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   CheckCircle2,
   Clock,
@@ -19,6 +19,7 @@ const serviceOptions = [
   "SaaS / MVP Development",
   "AI Automation",
   "Mobile App Development",
+  "Data & Cloud Engineering",
   "Other",
 ];
 
@@ -34,6 +35,16 @@ const labelClass = "mb-1.5 block text-[13px] font-medium text-ink";
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [selectedService, setSelectedService] = useState("");
+  const [selectedTimeline, setSelectedTimeline] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const svc = params.get("service");
+    const tl = params.get("timeline");
+    if (svc && serviceOptions.includes(svc)) setSelectedService(svc);
+    if (tl && timelines.includes(tl)) setSelectedTimeline(tl);
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -217,7 +228,14 @@ export default function Contact() {
                     <label htmlFor="service" className={labelClass}>
                       Service Required <span className="text-accent">*</span>
                     </label>
-                    <select id="service" name="service" required defaultValue="" className={`${fieldClass} appearance-none`}>
+                    <select
+                      id="service"
+                      name="service"
+                      required
+                      value={selectedService}
+                      onChange={(e) => setSelectedService(e.target.value)}
+                      className={`${fieldClass} appearance-none`}
+                    >
                       <option value="" disabled>
                         Select a service
                       </option>
@@ -250,7 +268,13 @@ export default function Contact() {
                     <label htmlFor="timeline" className={labelClass}>
                       Project Timeline
                     </label>
-                    <select id="timeline" name="timeline" defaultValue="" className={`${fieldClass} appearance-none`}>
+                    <select
+                      id="timeline"
+                      name="timeline"
+                      value={selectedTimeline}
+                      onChange={(e) => setSelectedTimeline(e.target.value)}
+                      className={`${fieldClass} appearance-none`}
+                    >
                       <option value="" disabled>
                         Select a timeline
                       </option>

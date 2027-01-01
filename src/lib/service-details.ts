@@ -1,5 +1,6 @@
 import {
   Boxes,
+  Database,
   Globe,
   LayoutDashboard,
   Smartphone,
@@ -13,6 +14,7 @@ export const serviceIcons: Record<string, LucideIcon> = {
   "saas-mvp": Boxes,
   "ai-automation": Workflow,
   "mobile-apps": Smartphone,
+  "data-cloud": Database,
 };
 
 export type ServiceProcessStep = {
@@ -199,6 +201,39 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { step: "03", title: "Design", text: "We design clear, thumb-friendly screens." },
       { step: "04", title: "Develop", text: "We build and test on real iOS and Android devices." },
       { step: "05", title: "Launch", text: "We submit to both stores and support the release." },
+    ],
+  },
+  "data-cloud": {
+    lead: "Reliable data pipelines and cloud architecture turn fragmented records into real-time operational clarity. We design scalable data systems built for 99.9% uptime.",
+    bestFor:
+      "Organizations modernizing legacy reporting, unifying multi-source data, or scaling cloud workloads securely.",
+    includes: [
+      "Automated ETL/ELT data ingestion pipelines",
+      "Modern cloud data warehousing (PostgreSQL, Snowflake, Microsoft Fabric)",
+      "AWS & Azure cloud architecture and containerization",
+      "Data governance, monitoring, and schema validation",
+      "CI/CD automation and infrastructure as code",
+      "Performance tuning and cloud cost optimization",
+    ],
+    problems: [
+      "Slow, brittle manual exports and overnight scripts that break.",
+      "Disconnected data silos across CRM, ERP, and product databases.",
+      "Cloud infrastructure that is over-provisioned or difficult to scale.",
+    ],
+    deliverables: [
+      "Data architecture and cloud topology blueprint",
+      "Automated incremental ETL/ELT pipelines",
+      "Governed analytics warehouse and semantic models",
+      "Containerized cloud deployment with monitoring",
+      "Runbooks and handover documentation",
+    ],
+    technologies: ["PostgreSQL", "Snowflake", "Microsoft Fabric", "Python", "AWS", "Azure", "Docker"],
+    process: [
+      { step: "01", title: "Audit", text: "We map existing data sources, bottlenecks, and SLAs." },
+      { step: "02", title: "Architect", text: "We design the warehouse schema and cloud topology." },
+      { step: "03", title: "Build", text: "We implement incremental pipelines and IaC deployments." },
+      { step: "04", title: "Validate", text: "We run data-quality checks, load tests, and failover drills." },
+      { step: "05", title: "Operate", text: "We deploy observability alerts and hand over runbooks." },
     ],
   },
 };
