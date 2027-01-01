@@ -7,6 +7,7 @@ import {
   LoaderCircle,
   Mail,
   MapPin,
+  Phone,
   Send,
   ShieldCheck,
 } from "lucide-react";
@@ -110,6 +111,21 @@ export default function Contact() {
                 className="mt-0.5 block text-base font-medium break-all text-ink transition hover:text-accent"
               >
                 {site.email}
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-7 flex items-start gap-4">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-white text-accent">
+              <Phone className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-xs tracking-wide text-muted uppercase">Phone / WhatsApp</p>
+              <a
+                href={site.phoneHref}
+                className="mt-0.5 block text-base font-medium text-ink transition hover:text-accent"
+              >
+                {site.phone}
               </a>
             </div>
           </div>

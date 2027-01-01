@@ -6,6 +6,10 @@ export const site = {
   description:
     "Infragle is a digital product and development studio. We design and build websites, custom software and AI-powered solutions for businesses and growing startups in the US, UK and beyond.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@infragle.com",
+  phone: "+92 342 1371744",
+  phoneHref: "tel:+923421371744",
+  whatsapp:
+    "https://wa.me/923421371744?text=Hi%20Infragle%2C%20I%27d%20like%20to%20discuss%20a%20project.",
   location: "Karachi, Pakistan — working with clients worldwide",
   timezone: "UTC+5",
   socials: {

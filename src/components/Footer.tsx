@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { InfragleLogo } from "./InfragleLogo";
 import { navLinks, site } from "@/lib/site";
 
@@ -81,12 +81,20 @@ export default function Footer() {
 
           <div>
             <h4 className="text-xs font-semibold tracking-[0.16em] text-muted-dark uppercase">Get in touch</h4>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-on-dark transition hover:text-accent"
-            >
-              <Mail className="h-4 w-4 text-accent" /> {site.email}
-            </a>
+            <div className="mt-4 flex flex-col gap-2.5">
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex items-center gap-2 text-sm font-medium text-on-dark transition hover:text-accent"
+              >
+                <Mail className="h-4 w-4 text-accent" /> {site.email}
+              </a>
+              <a
+                href={site.phoneHref}
+                className="inline-flex items-center gap-2 text-sm font-medium text-on-dark transition hover:text-accent"
+              >
+                <Phone className="h-4 w-4 text-accent" /> {site.phone}
+              </a>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-muted-dark">
               Tell us what you are working on. We reply within one business day.
             </p>
