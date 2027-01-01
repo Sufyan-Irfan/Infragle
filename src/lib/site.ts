@@ -5,12 +5,12 @@ export const site = {
     "We turn complex ideas into purposeful digital products through thoughtful design, engineering and technology.",
   description:
     "Infragle is a digital product and development studio. We design and build websites, custom software and AI-powered solutions for businesses and growing startups in the US, UK and beyond.",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@infragle.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@infragle.com",
   location: "Karachi, Pakistan — working with clients worldwide",
   timezone: "UTC+5",
   socials: {
-    linkedin: "https://www.linkedin.com/company/infragle",
-    instagram: "https://www.instagram.com/infragle",
+    linkedin: "https://www.linkedin.com/company/infragle/",
+    instagram: "https://www.instagram.com/infragle.official?lqvp=bXBjOHA4eWVmcWdu",
   },
 } as const;
 

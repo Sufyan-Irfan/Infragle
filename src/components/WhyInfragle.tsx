@@ -5,7 +5,7 @@ const metrics = [
   { value: "100%", label: "IP Ownership" },
   { value: "24h", label: "Response SLA" },
   { value: "99.9%", label: "Uptime Architecture" },
-  { value: "3", label: "Proprietary Products" },
+  { value: "2+", label: "Proprietary Products" },
 ] as const;
 
 const pillars = [

@@ -94,7 +94,7 @@ export default function Footer() {
               <a
                 href={site.socials.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Infragle on LinkedIn"
                 className="grid h-10 w-10 place-items-center rounded-lg border border-dark-line bg-dark-card text-muted-dark transition hover:border-accent hover:text-on-dark"
               >
@@ -103,7 +103,7 @@ export default function Footer() {
               <a
                 href={site.socials.instagram}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Infragle on Instagram"
                 className="grid h-10 w-10 place-items-center rounded-lg border border-dark-line bg-dark-card text-muted-dark transition hover:border-accent hover:text-on-dark"
               >

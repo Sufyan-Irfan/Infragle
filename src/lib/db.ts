@@ -109,6 +109,16 @@ async function init(db: Client) {
     // Column already exists.
   }
   await seed(db);
+  // Keep seeded image paths in sync with public/projects/ assets.
+  await db.batch(
+    [
+      { sql: "UPDATE projects SET image = ? WHERE slug = ?", args: ["/projects/Slovent.jpeg", "slovent"] },
+      { sql: "UPDATE projects SET image = ? WHERE slug = ?", args: ["/projects/Finventory.jpeg", "finventory"] },
+      { sql: "UPDATE projects SET image = ? WHERE slug = ?", args: ["/projects/rmi%20surfaces.jpg", "rmi-surfaces"] },
+      { sql: "UPDATE projects SET image = ? WHERE slug = ?", args: ["/projects/Haalchaal%202.jpeg", "haalchaal"] },
+    ],
+    "write"
+  );
 }
 
 async function seed(db: Client) {
@@ -129,7 +139,7 @@ async function seed(db: Client) {
         gradient: "from-neutral-800 via-neutral-900 to-black",
         metric: "Live",
         metricLabel: "product",
-        image: "",
+        image: "/projects/Slovent.jpeg",
       },
       {
         slug: "haalchaal",
@@ -157,7 +167,7 @@ async function seed(db: Client) {
         gradient: "from-stone-700 via-neutral-800 to-zinc-900",
         metric: "In use",
         metricLabel: "deployed",
-        image: "/projects/finventory.jpg",
+        image: "/projects/Finventory.jpeg",
       },
       {
         slug: "rmi-surfaces",

@@ -1,18 +1,68 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check, ExternalLink } from "lucide-react";
-import ProjectVisual from "@/components/ProjectVisual";
-import ProjectCard from "@/components/ProjectCard";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import ProjectDetailVisual, { type DetailScreen } from "@/components/ProjectDetailVisual";
+import type { MobileScreen } from "@/components/MobileAppShowcase";
+import ProjectMockupFrame from "@/components/ProjectMockupFrame";
+import ArchitectureMockupFrame from "@/components/ArchitectureMockupFrame";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/CtaBand";
 import { getProjects } from "@/lib/db";
-import { getProjectDetail, orderProjects } from "@/lib/projects";
+import { getProjectDetail } from "@/lib/projects";
+import { productsData } from "@/data/products";
+import { projectsData } from "@/data/projects";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ slug: string }> };
+
+function resolveVisuals(slug: string): {
+  screens?: DetailScreen[];
+  mobileScreens?: MobileScreen[];
+  architecture?: { src: string; alt: string; label: string };
+} {
+  const productMatch = productsData.find((p) => p.id === slug);
+  if (productMatch?.mobileScreens && productMatch.mobileScreens.length > 0) {
+    return {
+      mobileScreens: productMatch.mobileScreens,
+    };
+  }
+  if (productMatch?.screens && productMatch.screens.length > 0) {
+    return {
+      screens: productMatch.screens.map((s) => ({
+        label: s.label,
+        src: s.src,
+        alt: s.alt,
+        url: s.url,
+        backdrop: "light",
+        cropClassName: s.cropClassName,
+      })),
+    };
+  }
+
+  const projectMatch = projectsData.find((p) => p.id === slug);
+  if (projectMatch?.architecture) {
+    return { architecture: projectMatch.architecture };
+  }
+  if (projectMatch?.image) {
+    return {
+      screens: [
+        {
+          label: projectMatch.title,
+          src: projectMatch.image.src,
+          alt: projectMatch.image.alt,
+          url: projectMatch.image.url,
+          backdrop: projectMatch.image.backdrop ?? "light",
+          cropClassName: projectMatch.image.cropClassName,
+        },
+      ],
+    };
+  }
+
+  return {};
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -33,7 +83,12 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   const detail = getProjectDetail(project);
-  const others = orderProjects(projects.filter((p) => p.slug !== project.slug)).slice(0, 3);
+  const visuals = resolveVisuals(project.slug);
+
+  // Pull "More projects." from single source of truth (projectsData) so every card has a verified visual
+  const moreProjects = projectsData
+    .filter((p) => p.id !== project.slug)
+    .slice(0, 3);
 
   return (
     <main className="page-enter">
@@ -79,19 +134,9 @@ export default async function ProjectPage({ params }: Params) {
 
             <Reveal delay={140} className="lg:col-span-4">
               <div className="flex flex-col gap-3">
-                {detail.liveUrl ? (
-                  <a href={detail.liveUrl} target="_blank" rel="noreferrer" className="btn btn-primary w-full">
-                    Open Live Product
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                ) : (
-                  <Link href="/contact" className="btn btn-primary w-full">
-                    Request a Walkthrough
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                )}
-                <Link href="/contact" className="btn btn-outline w-full">
+                <Link href="/contact" className="btn btn-primary w-full">
                   Start a Similar Project
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
             </Reveal>
@@ -99,24 +144,20 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </section>
 
-      {/* Visual */}
-      <section className="py-12 sm:py-16">
-        <div className="container-x">
-          <Reveal>
-            <ProjectVisual
-              project={project}
-              label={`${project.title} — ${detail.category}`}
-              aspect="aspect-[16/9]"
-            />
-          </Reveal>
-          {!project.image && (
-            <p className="mt-3 text-xs text-muted">
-              A product screenshot is not available for this concept yet. A walkthrough can be
-              shared on request.
-            </p>
-          )}
-        </div>
-      </section>
+      {/* Real Framed Visual / Multi-Screen Switcher */}
+      {(visuals.screens || visuals.mobileScreens || visuals.architecture) && (
+        <section className="py-12 sm:py-16">
+          <div className="container-x">
+            <Reveal>
+              <ProjectDetailVisual
+                screens={visuals.screens}
+                mobileScreens={visuals.mobileScreens}
+                architecture={visuals.architecture}
+              />
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* Details */}
       <section className="pb-20 sm:pb-24">
@@ -226,25 +267,7 @@ export default async function ProjectPage({ params }: Params) {
                   </div>
                 </dl>
 
-                <div className="mt-6 border-t border-line pt-5">
-                  {detail.liveUrl ? (
-                    <a
-                      href={detail.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="link-arrow group"
-                    >
-                      Visit live product
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
-                  ) : (
-                    <p className="text-xs leading-relaxed text-muted">
-                      This project is not public right now. Message us for a walkthrough.
-                    </p>
-                  )}
-                </div>
-
-                <Link href="/contact" className="btn btn-primary mt-5 w-full">
+                <Link href="/contact" className="btn btn-primary mt-6 w-full">
                   Build Something Like This
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
@@ -254,8 +277,8 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </section>
 
-      {/* More work */}
-      {others.length > 0 && (
+      {/* More projects — pulled directly from single source of truth (projectsData) */}
+      {moreProjects.length > 0 && (
         <section className="border-t border-line bg-white py-20 sm:py-24">
           <div className="container-x">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -270,10 +293,48 @@ export default async function ProjectPage({ params }: Params) {
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-12 grid gap-10 md:grid-cols-3">
-              {others.map((p, i) => (
-                <Reveal key={p.slug} delay={i * 70} className="h-full">
-                  <ProjectCard project={p} />
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {moreProjects.map((p, i) => (
+                <Reveal key={p.id} delay={i * 60} className="h-full">
+                  <Link
+                    href={p.pageHref ?? "/projects"}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] transition-colors hover:border-accent/40"
+                  >
+                    <div className="overflow-hidden border-b border-[#E5E5E5]">
+                      {p.architecture ? (
+                        <ArchitectureMockupFrame
+                          src={p.architecture.src}
+                          alt={p.architecture.alt}
+                          label={p.architecture.label}
+                        />
+                      ) : p.image ? (
+                        <ProjectMockupFrame
+                          src={p.image.src}
+                          alt={p.image.alt}
+                          url={p.image.url}
+                          backdrop={p.image.backdrop ?? "light"}
+                          cropClassName={p.image.cropClassName}
+                        />
+                      ) : null}
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-accent uppercase">
+                          {p.category}
+                        </span>
+                        <h3 className="font-display mt-1.5 text-xl font-semibold tracking-tight text-ink">
+                          {p.title}
+                        </h3>
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+                          {p.outcome}
+                        </p>
+                      </div>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors group-hover:text-accent">
+                        View Case Study
+                        <ArrowRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
+                  </Link>
                 </Reveal>
               ))}
             </div>

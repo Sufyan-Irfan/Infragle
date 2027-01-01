@@ -11,71 +11,6 @@ import { projectsData, type FilterTab, type ProjectRecord } from "@/data/project
 
 const filterTabs: FilterTab[] = ["All", "Websites", "Web & Mobile Apps", "AI & Data"];
 
-function CustomProjectVisual({ type }: { type?: ProjectRecord["customVisual"] }) {
-  if (type === "slovent") {
-    return (
-      <div className="flex aspect-[16/10] w-full flex-col justify-between bg-[#141414] p-5 text-on-dark transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-        <div className="flex items-center justify-between border-b border-[#262626] pb-2.5">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#333333]" />
-            <span className="h-2 w-2 rounded-full bg-[#333333]" />
-            <span className="h-2 w-2 rounded-full bg-[#333333]" />
-          </div>
-          <span className="font-mono text-[10px] text-muted-dark">slovent.app/venues</span>
-          <span className="font-mono text-[10px] text-accent">LIVE</span>
-        </div>
-        <div className="my-auto grid grid-cols-2 gap-3 py-4">
-          <div className="rounded-lg border border-[#262626] bg-[#1A1A1A] p-3">
-            <span className="inline-block rounded bg-soft-dark px-2 py-0.5 font-mono text-[9px] text-accent">
-              HOURLY SLOT
-            </span>
-            <div className="mt-3 h-2 w-3/4 rounded bg-on-dark/80" />
-            <div className="mt-1.5 h-1.5 w-1/2 rounded bg-[#333333]" />
-            <div className="mt-4 flex items-center justify-between border-t border-[#262626] pt-2.5 font-mono text-[10px]">
-              <span className="text-muted-dark">10:00–14:00</span>
-              <span className="text-on-dark">Confirmed</span>
-            </div>
-          </div>
-          <div className="rounded-lg border border-[#262626] bg-[#1A1A1A] p-3">
-            <span className="inline-block rounded bg-[#262626] px-2 py-0.5 font-mono text-[9px] text-muted-dark">
-              HOST CONSOLE
-            </span>
-            <div className="mt-3 h-2 w-2/3 rounded bg-on-dark/80" />
-            <div className="mt-1.5 h-1.5 w-3/5 rounded bg-[#333333]" />
-            <div className="mt-4 h-5 w-full rounded bg-accent/90" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#ECECEE] p-5 transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-      <div className="grid w-full max-w-[340px] grid-cols-[1fr_104px] items-end gap-3">
-        <div className="rounded-lg border border-[#E5E5E5] bg-white p-3.5 shadow-sm">
-          <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
-            <span className="font-mono text-[9px] text-muted uppercase">Dispatch Portal</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-          </div>
-          <div className="mt-3 space-y-2">
-            <div className="h-2 w-3/4 rounded bg-charcoal/85" />
-            <div className="h-1.5 w-1/2 rounded bg-[#E5E5E5]" />
-            <div className="grid grid-cols-2 gap-2 pt-2">
-              <div className="h-8 rounded border border-[#E5E5E5] bg-[#FAFAFA]" />
-              <div className="h-8 rounded border border-[#E5E5E5] bg-[#FAFAFA]" />
-            </div>
-          </div>
-        </div>
-        <div className="rounded-xl border border-[#262626] bg-[#141414] p-2.5 text-on-dark">
-          <div className="mx-auto mb-2 h-1 w-6 rounded-full bg-[#333333]" />
-          <div className="h-10 rounded bg-[#1A1A1A]" />
-          <div className="mt-2 h-4 rounded bg-accent" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function CaseStudyModal({
   study,
   onClose,
@@ -143,6 +78,31 @@ function CaseStudyModal({
               <X className="h-4 w-4" />
             </button>
           </div>
+
+          {/* Multi-Image Gallery inside modal (e.g., SLOVENT) */}
+          {study.gallery && study.gallery.length > 0 && (
+            <div className="mt-6">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-muted uppercase">
+                Product Interface Gallery ({study.gallery.length} Screens)
+              </p>
+              <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {study.gallery.map((src, idx) => (
+                  <div
+                    key={src}
+                    className="group overflow-hidden rounded-xl border border-[#E5E5E5]"
+                  >
+                    <ProjectMockupFrame
+                      src={src}
+                      alt={`${study.title} interface screen ${idx + 1}`}
+                      url={`${study.image?.url ?? study.id}${idx === 1 ? "/browse" : ""}`}
+                      backdrop="light"
+                      cropClassName="object-cover object-top"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Expandable Architecture Diagram preview inside modal */}
           {study.architecture && (
@@ -311,9 +271,7 @@ function CaseStudyCard({
             backdrop={project.image.backdrop ?? "light"}
             cropClassName={project.image.cropClassName}
           />
-        ) : (
-          <CustomProjectVisual type={project.customVisual} />
-        )}
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-6">

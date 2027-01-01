@@ -5,96 +5,55 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import Reveal from "./Reveal";
 import ProjectMockupFrame from "./ProjectMockupFrame";
+import MobileAppShowcase from "./MobileAppShowcase";
 import { productsData, type ProductRecord } from "@/data/products";
 
-function HaalChaalFrame() {
-  return (
-    <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#141414] p-5 sm:p-8">
-      <div className="w-full max-w-[300px] rounded-2xl border border-[#262626] bg-[#1A1A1A] p-4 transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:p-5">
-        <div className="flex items-center justify-between border-b border-[#262626] pb-3">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-accent" />
-            <span className="font-mono text-[11px] font-semibold tracking-wider text-on-dark uppercase">
-              HaalChaal Voice
-            </span>
-          </div>
-          <span className="font-mono text-[10px] text-accent">ACTIVE CALL</span>
-        </div>
-
-        <div className="mt-4 flex h-14 items-center justify-center gap-1.5 rounded-lg border border-[#262626] bg-[#141414] px-4">
-          {[14, 24, 38, 20, 42, 30, 18, 36, 26, 16, 28, 14].map((h, idx) => (
-            <span
-              key={idx}
-              className={`w-1 rounded-full ${idx % 3 === 0 ? "bg-accent" : "bg-on-dark/25"}`}
-              style={{ height: `${h}px` }}
-            />
-          ))}
-        </div>
-
-        <div className="mt-4 space-y-2 rounded-lg border border-[#262626] bg-[#141414] p-3">
-          <div className="flex items-center justify-between font-mono text-[10px]">
-            <span className="text-muted-dark">CHECK-IN SUMMARY</span>
-            <span className="text-accent">DELIVERED</span>
-          </div>
-          <p className="text-xs leading-relaxed text-on-dark/80">
-            Scheduled morning call completed. Medication confirmed and family digest sent.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function AgentMeshFrame() {
-  return (
-    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#141414] p-5 text-on-dark sm:p-6">
-      <div className="flex items-center justify-between border-b border-[#262626] pb-3">
-        <span className="font-mono text-[10px] tracking-wider text-muted-dark">
-          infragle-studio://agent-mesh
-        </span>
-        <span className="font-mono text-[10px] text-accent">EARLY ACCESS</span>
-      </div>
-      <div className="my-auto grid grid-cols-3 gap-3 py-4 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-        <div className="rounded-lg border border-[#262626] bg-[#1A1A1A] p-3">
-          <p className="font-mono text-[9px] text-muted-dark uppercase">Triggers</p>
-          <p className="font-display mt-1.5 text-sm font-semibold text-on-dark">Webhooks &amp; SQL</p>
-          <div className="mt-3 h-1.5 w-3/4 rounded bg-[#262626]" />
-        </div>
-        <div className="rounded-lg border border-accent/60 bg-soft-dark p-3">
-          <p className="font-mono text-[9px] text-accent uppercase">Orchestrator</p>
-          <p className="font-display mt-1.5 text-sm font-semibold text-on-dark">Multi-Agent</p>
-          <div className="mt-3 h-1.5 w-full rounded bg-accent" />
-        </div>
-        <div className="rounded-lg border border-[#262626] bg-[#1A1A1A] p-3">
-          <p className="font-mono text-[9px] text-muted-dark uppercase">Observability</p>
-          <p className="font-display mt-1.5 text-sm font-semibold text-on-dark">Audit Logs</p>
-          <div className="mt-3 h-1.5 w-2/3 rounded bg-[#262626]" />
-        </div>
-      </div>
-      <div className="flex items-center justify-between border-t border-[#262626] pt-3 font-mono text-[10px] text-muted-dark">
-        <span>ZERO-TRUST EXECUTION</span>
-        <span className="text-on-dark">Q2 RELEASE</span>
-      </div>
-    </div>
-  );
-}
-
 function ProductVisual({ product }: { product: ProductRecord }) {
-  if (product.image) {
+  const [screenIdx, setScreenIdx] = useState(0);
+
+  if (product.mobileScreens && product.mobileScreens.length > 0) {
+    return <MobileAppShowcase screens={product.mobileScreens} />;
+  }
+
+  if (product.screens && product.screens.length > 0) {
+    const activeScreen = product.screens[screenIdx] ?? product.screens[0];
     return (
-      <div className="overflow-hidden rounded-xl border border-[#262626]">
-        <ProjectMockupFrame
-          src={product.image.src}
-          alt={product.image.alt}
-          url={product.image.url}
-          backdrop="dashboard"
-          cropClassName={product.image.cropClassName}
-        />
+      <div>
+        <div className="overflow-hidden rounded-xl border border-[#E5E5E5]">
+          <ProjectMockupFrame
+            src={activeScreen.src}
+            alt={activeScreen.alt}
+            url={activeScreen.url}
+            backdrop="light"
+            cropClassName={activeScreen.cropClassName}
+          />
+        </div>
+        {product.screens.length > 1 && (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {product.screens.map((screen, idx) => {
+              const isSelected = idx === screenIdx;
+              return (
+                <button
+                  key={screen.label}
+                  type="button"
+                  onClick={() => setScreenIdx(idx)}
+                  className={`cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                    isSelected
+                      ? "border-[#141414] bg-[#141414] text-on-dark"
+                      : "border-[#E5E5E5] bg-[#FAFAFA] text-muted hover:border-accent/50 hover:text-ink"
+                  }`}
+                >
+                  {screen.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     );
   }
-  if (product.customVisual === "haalchaal") return <HaalChaalFrame />;
-  return <AgentMeshFrame />;
+
+  return null;
 }
 
 export default function Products() {
@@ -116,7 +75,7 @@ export default function Products() {
             </div>
           </Reveal>
 
-          {/* Compact Pill Tabs */}
+          {/* Compact Pill Tabs — auto-sized to exact product count */}
           <div
             className="flex flex-wrap items-center gap-2"
             role="tablist"
@@ -157,7 +116,7 @@ export default function Products() {
           className="panel-snap group mt-10 grid items-center gap-8 overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 lg:grid-cols-[1.22fr_1fr] lg:gap-10 lg:p-8"
         >
           <div>
-            <ProductVisual product={active} />
+            <ProductVisual key={active.id} product={active} />
           </div>
 
           <div className="flex flex-col justify-center">

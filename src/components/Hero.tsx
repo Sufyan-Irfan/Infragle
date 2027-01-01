@@ -3,67 +3,77 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Bot,
-  Check,
-  Database,
-  Globe,
-  Smartphone,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-type BuildOption = {
-  id: string;
+type Milestone = {
+  window: string;
   label: string;
-  speedPill: string;
-  timelineText: string;
-  contactService: string;
-  icon: LucideIcon;
 };
 
-const buildOptions: BuildOption[] = [
+type BlueprintTrack = {
+  id: string;
+  tab: string;
+  contactService: string;
+  roadmap: [Milestone, Milestone, Milestone];
+  stack: string[];
+  squad: string;
+  timeline: string;
+};
+
+const blueprintTracks: BlueprintTrack[] = [
   {
     id: "web-saas",
-    label: "Web / SaaS Platform",
-    speedPill: "4–8 wks",
-    timelineText: "4–8 weeks",
+    tab: "Web / SaaS",
     contactService: "SaaS / MVP Development",
-    icon: Globe,
+    roadmap: [
+      { window: "Wk 1–2", label: "Architecture & UI" },
+      { window: "Wk 3–6", label: "Core Build" },
+      { window: "Wk 7–8", label: "QA & Launch" },
+    ],
+    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "AWS"],
+    squad: "Senior Architect + Full-Stack Team",
+    timeline: "6–8 Weeks",
   },
   {
     id: "mobile",
-    label: "Mobile App",
-    speedPill: "6–10 wks",
-    timelineText: "6–10 weeks",
+    tab: "Mobile App",
     contactService: "Mobile App Development",
-    icon: Smartphone,
+    roadmap: [
+      { window: "Wk 1–2", label: "UX & Prototype" },
+      { window: "Wk 3–7", label: "iOS/Android Build" },
+      { window: "Wk 8–10", label: "Store Release" },
+    ],
+    stack: ["React Native", "Flutter", "TypeScript", "Node.js", "Firebase"],
+    squad: "Mobile Lead + Backend Engineer",
+    timeline: "8–10 Weeks",
   },
   {
     id: "ai-agents",
-    label: "AI Agents & Automation",
-    speedPill: "2–4 wks",
-    timelineText: "2–4 weeks",
+    tab: "AI Agents",
     contactService: "AI Automation",
-    icon: Bot,
+    roadmap: [
+      { window: "Wk 1", label: "Workflow & Prompts" },
+      { window: "Wk 2–3", label: "Agent & API Integration" },
+      { window: "Wk 4", label: "Eval & Deploy" },
+    ],
+    stack: ["Python", "LangChain", "OpenAI / Gemini", "FastAPI", "n8n"],
+    squad: "Senior Architect + AI Engineer",
+    timeline: "2–4 Weeks",
   },
   {
     id: "data-cloud",
-    label: "Data & Cloud",
-    speedPill: "3–6 wks",
-    timelineText: "3–6 weeks",
+    tab: "Data & Cloud",
     contactService: "Data & Cloud Engineering",
-    icon: Database,
+    roadmap: [
+      { window: "Wk 1", label: "Schema & Infra" },
+      { window: "Wk 2–4", label: "ETL/Streaming Pipelines" },
+      { window: "Wk 5–6", label: "Monitoring & Scale" },
+    ],
+    stack: ["AWS", "Databricks", "Apache Spark", "dbt", "Kafka"],
+    squad: "Principal Data + Cloud Engineer",
+    timeline: "4–6 Weeks",
   },
 ];
-
-const timelineOptions = [
-  { label: "As soon as possible", value: "As soon as possible" },
-  { label: "1 – 2 months", value: "1 – 2 months" },
-  { label: "3 – 6 months", value: "3 – 6 months" },
-  { label: "Flexible / not sure", value: "Flexible / not sure" },
-] as const;
 
 const heroTrustItems = [
   "100% IP Ownership",
@@ -74,14 +84,11 @@ const heroTrustItems = [
 
 export default function Hero() {
   const router = useRouter();
-  const [step, setStep] = useState<1 | 2>(1);
-  const [selectedBuild, setSelectedBuild] = useState<BuildOption>(buildOptions[2]);
-  const [selectedTimeline, setSelectedTimeline] = useState<string>("1 – 2 months");
+  const [activeId, setActiveId] = useState<string>("ai-agents");
+  const active = blueprintTracks.find((t) => t.id === activeId) ?? blueprintTracks[0];
 
-  const handleContinueToContact = () => {
-    const params = new URLSearchParams();
-    params.set("service", selectedBuild.contactService);
-    params.set("timeline", selectedTimeline);
+  const handleLockScope = () => {
+    const params = new URLSearchParams({ service: active.contactService });
     router.push(`/contact?${params.toString()}#contact`);
   };
 
@@ -127,7 +134,7 @@ export default function Hero() {
       </svg>
 
       {/* Main 2-Column Hero Grid */}
-      <div className="container-x relative my-auto grid items-center gap-10 py-8 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12 lg:py-10">
+      <div className="container-x relative my-auto grid items-center gap-10 py-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 lg:py-10">
         {/* Left Column: Editorial Corporate Copy */}
         <div className="min-w-0">
           <p className="hero-in inline-flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.18em] text-accent uppercase">
@@ -156,164 +163,142 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Interactive Scope Builder Widget */}
-        <div className="min-w-0">
-          <div className="relative overflow-hidden rounded-2xl border border-[#262626] bg-[#141414]/95 shadow-[0_32px_80px_-40px_rgba(0,0,0,0.85)] backdrop-blur-md">
-            {/* Subtle 1px burnt-orange top-edge gradient highlight */}
+        {/* Right Column: Live Engineering Blueprint Widget */}
+        <div className="relative min-w-0">
+          {/* Subtle warm burnt-orange radial glow behind the card */}
+          <div
+            className="pointer-events-none absolute -inset-4 rounded-3xl bg-[#C84B17]/15 blur-3xl"
+            aria-hidden="true"
+          />
+
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#141414]/90 p-5 shadow-2xl backdrop-blur-xl sm:p-6">
+            {/* Thin 1px top-edge gradient highlight */}
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C84B17]/60 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C84B17]/65 to-transparent"
               aria-hidden="true"
             />
-            {/* Thin animated progress bar */}
-            <div className="h-[2px] w-full bg-[#222222]">
-              <div
-                className="h-full bg-[#C84B17] transition-all duration-300 ease-out"
-                style={{ width: step === 1 ? "50%" : "100%" }}
-              />
-            </div>
 
-            <div className="p-5 sm:p-6">
-              {/* Header */}
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#C84B17] uppercase">
-                    INTERACTIVE SCOPE BUILDER
-                  </p>
-                  <h2 className="font-display mt-1 text-xl font-semibold tracking-tight text-on-dark">
-                    Estimate your build
-                  </h2>
-                </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#262626] bg-[#0E0E0E] px-2.5 py-1 text-[11px] font-medium text-[#A1A1AA]">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C84B17] opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C84B17]" />
-                  </span>
-                  24h response
+            {/* Header */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#C84B17] uppercase">
+                DELIVERY BLUEPRINT
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-zinc-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                 </span>
-              </div>
-
-              {step === 1 ? (
-                <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {buildOptions.map((opt) => {
-                    const Icon = opt.icon;
-                    const isSelected = selectedBuild.id === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setSelectedBuild(opt)}
-                        className={`group relative flex cursor-pointer flex-col items-start rounded-xl border p-3.5 text-left transition-all duration-150 ${
-                          isSelected
-                            ? "border-[#C84B17] bg-[#C84B17]/10"
-                            : "border-[#262626] bg-[#0E0E0E]/85 hover:border-[#C84B17]/50 hover:bg-[#1A1A1A]"
-                        }`}
-                      >
-                        {/* Top-right checkmark badge when selected */}
-                        {isSelected && (
-                          <span className="absolute top-3 right-3 grid h-5 w-5 place-items-center rounded-full bg-[#C84B17] text-white">
-                            <Check className="h-3 w-3 stroke-[3]" />
-                          </span>
-                        )}
-
-                        <span
-                          className={`grid h-8 w-8 place-items-center rounded-lg transition-colors ${
-                            isSelected
-                              ? "bg-[#C84B17] text-white"
-                              : "bg-[#1A1A1A] text-[#C84B17] group-hover:bg-[#C84B17]/20"
-                          }`}
-                        >
-                          <Icon className="h-4 w-4" />
-                        </span>
-
-                        <span className="font-display mt-3 pr-5 text-sm font-semibold text-on-dark">
-                          {opt.label}
-                        </span>
-
-                        <span className="mt-1.5 inline-flex rounded border border-[#262626] bg-[#141414] px-2 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
-                          {opt.speedPill}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="mt-5">
-                  <div className="flex items-center justify-between gap-2 rounded-xl border border-[#C84B17]/50 bg-[#C84B17]/10 px-3.5 py-2.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-on-dark">
-                      <Check className="h-3.5 w-3.5 text-[#C84B17]" />
-                      <span>{selectedBuild.label}</span>
-                      <span className="font-mono text-[10px] text-[#A1A1AA]">
-                        ({selectedBuild.speedPill})
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setStep(1)}
-                      className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#A1A1AA] transition hover:text-on-dark"
-                    >
-                      <ArrowLeft className="h-3 w-3" />
-                      Back
-                    </button>
-                  </div>
-
-                  <p className="mt-4 font-mono text-[11px] font-semibold tracking-[0.12em] text-[#A1A1AA] uppercase">
-                    Target Delivery Window
-                  </p>
-                  <div className="mt-2.5 grid grid-cols-2 gap-2">
-                    {timelineOptions.map((t) => {
-                      const active = selectedTimeline === t.value;
-                      return (
-                        <button
-                          key={t.value}
-                          type="button"
-                          onClick={() => setSelectedTimeline(t.value)}
-                          className={`cursor-pointer rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition ${
-                            active
-                              ? "border-[#C84B17] bg-[#C84B17]/10 text-on-dark"
-                              : "border-[#262626] bg-[#0E0E0E]/85 text-[#A1A1AA] hover:border-[#C84B17]/50 hover:text-on-dark"
-                          }`}
-                        >
-                          {t.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
+                Accepting Q1 Projects
+              </span>
             </div>
 
-            {/* Live Dynamic Footer Bar inside Card */}
-            <div className="flex flex-col gap-3 border-t border-[#262626] bg-[#0E0E0E]/90 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#C84B17] uppercase">
-                  Step {step} of 2
+            {/* 4 Compact Segmented Pill Tabs */}
+            <div
+              className="mt-4 grid grid-cols-2 gap-1.5 rounded-xl border border-white/10 bg-[#0E0E0E]/80 p-1 sm:grid-cols-4"
+              role="tablist"
+              aria-label="Engineering delivery tracks"
+            >
+              {blueprintTracks.map((track) => {
+                const isActive = track.id === active.id;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveId(track.id)}
+                    className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium whitespace-nowrap transition-all duration-150 ${
+                      isActive
+                        ? "border border-white/15 bg-white/10 text-white shadow-xs"
+                        : "border border-transparent text-[#A1A1AA] hover:bg-white/[0.04] hover:text-white"
+                    }`}
+                  >
+                    {isActive && (
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C84B17]" aria-hidden="true" />
+                    )}
+                    <span>{track.tab}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Dynamic 3-Part Engineering Breakdown */}
+            <div key={active.id} className="panel-snap mt-5 space-y-5">
+              {/* Part 1: Delivery Roadmap */}
+              <div>
+                <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#A1A1AA] uppercase">
+                  Delivery Roadmap
                 </p>
-                <p className="mt-0.5 truncate text-xs font-medium text-on-dark/90">
-                  Est. Timeline:{" "}
-                  <span className="font-semibold text-on-dark">{selectedBuild.timelineText}</span>{" "}
-                  <span className="text-[#A1A1AA]">• Senior-Led Team</span>
-                </p>
+                <ol className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {active.roadmap.map((step, idx) => (
+                    <li
+                      key={step.window}
+                      className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] font-semibold text-[#C84B17]">
+                          {step.window}
+                        </span>
+                        <span className="font-mono text-[10px] text-zinc-500">
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs font-medium leading-snug text-zinc-100">
+                        {step.label}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
               </div>
 
-              {step === 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setStep(2)}
-                  className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#C84B17] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#A83D11]"
-                >
-                  Next: Project Details
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleContinueToContact}
-                  className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#C84B17] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#A83D11]"
-                >
-                  Continue to Contact
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              )}
+              {/* Part 2: Core Stack */}
+              <div>
+                <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#A1A1AA] uppercase">
+                  Core Stack
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {active.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Part 3: Assigned Squad & Timeline */}
+              <div className="grid grid-cols-1 gap-3 border-t border-white/10 pt-4 sm:grid-cols-2">
+                <div>
+                  <p className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#A1A1AA] uppercase">
+                    Assigned Squad
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-white sm:text-[13px]">
+                    {active.squad}
+                  </p>
+                </div>
+                <div className="sm:text-right">
+                  <p className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#A1A1AA] uppercase">
+                    Est. Timeline
+                  </p>
+                  <p className="mt-1 font-display text-sm font-semibold text-white">
+                    {active.timeline}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Crisp White CTA Button Footer */}
+            <div className="mt-5 border-t border-white/10 pt-4">
+              <button
+                type="button"
+                onClick={handleLockScope}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#0E0E0E] transition hover:bg-zinc-200"
+              >
+                Lock This Scope
+                <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>

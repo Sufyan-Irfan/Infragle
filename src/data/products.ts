@@ -1,81 +1,98 @@
+export type ProductScreen = {
+  label: string;
+  src: string;
+  alt: string;
+  url: string;
+  cropClassName?: string;
+};
+
+export type MobileProductScreen = {
+  label: string;
+  src: string;
+  alt: string;
+};
+
 export type ProductRecord = {
   id: string;
   num: string;
   tabLabel: string;
   name: string;
-  status: "Live" | "In Beta" | "Coming Soon";
+  status: string;
   statusLive: boolean;
   valueProp: string;
   capabilities: [string, string, string];
   ctaLabel: string;
   ctaHref: string;
-  image?: {
-    src: string;
-    alt: string;
-    url: string;
-    cropClassName?: string;
-  };
-  customVisual?: "haalchaal" | "agent-mesh";
+  screens?: ProductScreen[];
+  mobileScreens?: MobileProductScreen[];
 };
 
 export const productsData: ProductRecord[] = [
   {
-    id: "finventory",
+    id: "slovent",
     num: "01",
-    tabLabel: "Finventory",
-    name: "Finventory",
+    tabLabel: "SLOVENT",
+    name: "SLOVENT",
     status: "Live",
     statusLive: true,
     valueProp:
-      "Multi-company accounting and general ledger SaaS built for real-time financial control, voucher tracking, and one-click audit reporting.",
+      "Two-sided hourly space-booking marketplace connecting studios, meeting rooms, and creative venues with teams in minutes.",
     capabilities: [
-      "Multi-entity company switching with unified vouchers, debit/credit ledgers, and running balances",
-      "Instant PDF & Excel ledger exports paired with live Day Summary and account search",
-      "Granular role-based user management and structured chart-of-accounts setup",
+      "Instant discovery by location, space category, guest capacity, and live hourly availability",
+      "Self-serve host onboarding ('List your space'), structured booking requests, and approval workflows",
+      "Protected booking flows with transparent hourly pricing and centralized admin operations",
     ],
     ctaLabel: "Explore Product",
-    ctaHref: "/projects/finventory",
-    image: {
-      src: "/projects/finventory.jpg",
-      alt: "Finventory multi-company ledger report and accounting dashboard",
-      url: "app.finventory.io/reports/ledger",
-      cropClassName: "object-cover object-left-top scale-[1.12] origin-top-left",
-    },
+    ctaHref: "/projects/slovent",
+    screens: [
+      {
+        label: "Marketplace Home",
+        src: "/projects/Slovent.jpeg",
+        alt: "SLOVENT hourly studio and creative space booking marketplace homepage",
+        url: "slovent.app",
+        cropClassName: "object-cover object-top",
+      },
+      {
+        label: "Browse Spaces",
+        src: "/projects/Slovent(2).jpeg",
+        alt: "SLOVENT Browse Spaces directory with category, capacity, and hourly rate filters",
+        url: "slovent.app/browse",
+        cropClassName: "object-cover object-top",
+      },
+    ],
   },
   {
     id: "haalchaal",
     num: "02",
     tabLabel: "HaalChaal",
     name: "HaalChaal",
-    status: "In Beta",
-    statusLive: false,
+    status: "In-House Product",
+    statusLive: true,
     valueProp:
-      "Autonomous AI voice companion delivering scheduled wellness check-in calls and instant family alerts across global time zones.",
+      "Daily AI-powered parent-care app keeping overseas families connected to their elderly parents in Pakistan.",
     capabilities: [
-      "Natural conversational AI voice check-ins tailored for elderly family members",
-      "Automated LLM call summaries and real-time anomaly escalation alerts",
-      "Centralized family dashboard for schedule management and call history",
+      "Scheduled Urdu AI Voice Check-ins: Automated, natural daily wellness calls in Urdu with instant post-call summaries for family members.",
+      "Smart Escalation & Care Circle: Automatically alerts local responders and family members on missed calls or urgent health/safety flags.",
+      "Unified Care Hub: Clean Home, Timeline, Care Circle, and Settings experience to manage weekly schedules, call status, and care notes.",
     ],
-    ctaLabel: "Request Demo",
-    ctaHref: "/contact?service=AI+Automation#contact",
-    customVisual: "haalchaal",
-  },
-  {
-    id: "agent-studio",
-    num: "03",
-    tabLabel: "Agent Mesh",
-    name: "Infragle Agent Mesh",
-    status: "Coming Soon",
-    statusLive: false,
-    valueProp:
-      "Enterprise AI workflow orchestration layer for deploying, auditing, and scaling internal LLM agents with deterministic guardrails.",
-    capabilities: [
-      "Role-scoped tool permissions, execution guardrails, and full audit trails",
-      "Native connectors for PostgreSQL, Snowflake, Slack, and enterprise REST APIs",
-      "Self-hosted cloud deployment preserving 100% enterprise data residency",
+    ctaLabel: "Explore Product",
+    ctaHref: "/projects/haalchaal",
+    mobileScreens: [
+      {
+        label: "Home",
+        src: "/projects/Haalchaal%202.jpeg",
+        alt: "HaalChaal Home dashboard with latest check-in summary, next call schedule, and care notes",
+      },
+      {
+        label: "Call Timeline",
+        src: "/projects/Haalchaal3.jpeg",
+        alt: "HaalChaal Call Timeline with weekly calendar, weekly summary report, and upcoming scheduled calls",
+      },
+      {
+        label: "Welcome",
+        src: "/projects/Haalchaal.jpeg",
+        alt: "HaalChaal brand splash screen — Daily check-ins for parents back home",
+      },
     ],
-    ctaLabel: "Request Early Access",
-    ctaHref: "/contact?service=AI+Automation#contact",
-    customVisual: "agent-mesh",
   },
 ];
