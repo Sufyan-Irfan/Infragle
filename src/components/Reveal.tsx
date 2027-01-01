@@ -15,7 +15,10 @@ export default function Reveal({ children, className = "", delay = 0, as = "div"
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      el.getBoundingClientRect().top < window.innerHeight + 60
+    ) {
       el.classList.add("is-visible");
       return;
     }
@@ -28,18 +31,19 @@ export default function Reveal({ children, className = "", delay = 0, as = "div"
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.02, rootMargin: "0px 0px 40px 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
+  const cappedDelay = delay ? Math.min(delay, 160) : 0;
   const Tag = as as "div";
   return (
     <Tag
       ref={ref as React.RefObject<HTMLDivElement>}
       className={`reveal ${className}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={cappedDelay ? { transitionDelay: `${cappedDelay}ms` } : undefined}
     >
       {children}
     </Tag>

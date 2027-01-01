@@ -220,7 +220,7 @@ export default async function ServiceDetailPage({ params }: Params) {
         title={
           <>
             Ready to start your{" "}
-            <span className="text-[#9fc2de]">{service.shortTitle.toLowerCase()}</span> project?
+            <span className="text-accent">{service.shortTitle.toLowerCase()}</span> project?
           </>
         }
       />

@@ -17,7 +17,8 @@ export const site = {
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
-  { href: "/projects", label: "Our Work" },
+  { href: "/#products", label: "Products" },
+  { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -162,10 +163,10 @@ export const techCategories = [
 ] as const;
 
 export const stats = [
-  { value: "4", label: "Projects built" },
-  { value: "15", label: "Tools in our stack" },
-  { value: "1 day", label: "Reply time" },
-  { value: "UTC+5", label: "Pakistan time zone" },
+  { value: "100%", label: "Code & IP ownership" },
+  { value: "2+", label: "Proprietary products" },
+  { value: "99.9%", label: "Uptime-first architecture" },
+  { value: "24h", label: "Dedicated response SLA" },
 ] as const;
 
 export const pricing = [

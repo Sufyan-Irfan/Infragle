@@ -17,6 +17,10 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://infragle.com"),
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+  },
   title: {
     default: "Infragle — Digital Product & Development Studio",
     template: "%s | Infragle",
@@ -47,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f8f7",
+  themeColor: "#fafafa",
 };
 
 export default function RootLayout({

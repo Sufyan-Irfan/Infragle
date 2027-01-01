@@ -25,10 +25,10 @@ export default function AboutPage() {
         eyebrow="About Infragle"
         title={
           <>
-            Small team. <span className="text-accent">Thoughtful execution.</span>
+            Senior-Led Engineering. <span className="text-accent">Enterprise Execution.</span>
           </>
         }
-        description="Infragle is a digital product and development studio focused on building practical, well-crafted technology solutions."
+        description="Infragle is a product and service engineering company building scalable software, AI systems, and proprietary digital products."
       />
 
       {/* What we do */}

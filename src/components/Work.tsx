@@ -20,11 +20,13 @@ export default function Work({ projects }: { projects: Project[] }) {
   });
 
   return (
-    <section id="work" className="border-t border-line bg-white py-20 sm:py-28">
-      <div className="container-x">
+    <section id="work" className="dark-section relative overflow-hidden border-t border-dark-line py-20 sm:py-28">
+      <div className="hero-grid-dark pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_20%_0%,#000_10%,transparent_70%)]" />
+      <div className="container-x relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
             <SectionHeading
+              dark
               eyebrow="01 — Selected Work"
               title={
                 <>
@@ -35,7 +37,7 @@ export default function Work({ projects }: { projects: Project[] }) {
             />
           </Reveal>
           <Reveal delay={100}>
-            <Link href="/projects" className="btn btn-outline">
+            <Link href="/projects" className="btn btn-ghost-light">
               View All Work
               <ArrowUpRight className="h-4 w-4" />
             </Link>

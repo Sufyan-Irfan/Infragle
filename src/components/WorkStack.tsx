@@ -57,7 +57,6 @@ export default function WorkStack({ cards }: { cards: WorkCard[] }) {
   return (
     <div className="relative mt-14 space-y-8 lg:mt-16 lg:space-y-12">
       {cards.map((c, i) => {
-        const dark = i % 2 === 1;
         const flip = i % 2 === 1;
         return (
           <div
@@ -74,23 +73,19 @@ export default function WorkStack({ cards }: { cards: WorkCard[] }) {
               willChange: "transform",
             }}
           >
-            <article
-              className={`relative overflow-hidden rounded-[1.75rem] border shadow-[0_44px_100px_-56px_rgba(16,27,42,0.6)] ${
-                dark ? "border-navy bg-navy text-white" : "border-line bg-white text-ink"
-              }`}
-            >
+            <article className="relative overflow-hidden rounded-[1.75rem] border border-dark-line bg-dark-card text-on-dark shadow-[0_44px_100px_-56px_rgba(0,0,0,0.75)]">
               {/* Dim layer when the next card overlaps */}
               <div
-                className="pointer-events-none absolute inset-0 z-20 rounded-[1.75rem] bg-[#0b1420]"
+                className="pointer-events-none absolute inset-0 z-20 rounded-[1.75rem] bg-dark"
                 style={{ opacity: "var(--stack-dim, 0)" }}
                 aria-hidden="true"
               />
 
               <div className="grid lg:grid-cols-12">
                 <div
-                  className={`p-5 sm:p-7 lg:col-span-7 ${
-                    dark ? "bg-[#0c1622]" : "bg-soft/70"
-                  } ${flip ? "lg:order-2" : ""}`}
+                  className={`bg-dark/60 p-5 sm:p-7 lg:col-span-7 ${
+                    flip ? "lg:order-2" : ""
+                  }`}
                 >
                   <Link href={`/projects/${c.project.slug}`} className="group block">
                     <ProjectVisual
@@ -105,24 +100,20 @@ export default function WorkStack({ cards }: { cards: WorkCard[] }) {
                 <div className="flex flex-col justify-between gap-8 p-7 sm:p-9 lg:col-span-5">
                   <div>
                     <div className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.16em] uppercase">
-                      <span className={`font-display ${dark ? "text-sky" : "text-ink"}`}>
+                      <span className="font-display text-accent">
                         Project {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className={`h-px w-6 ${dark ? "bg-white/20" : "bg-line"}`} />
-                      <span className={dark ? "text-white/55" : "text-muted"}>{c.type}</span>
+                      <span className="h-px w-6 bg-dark-line" />
+                      <span className="text-muted-dark">{c.type}</span>
                     </div>
 
-                    <h3 className="font-display mt-4 text-3xl leading-[1.05] font-semibold tracking-tight sm:text-[2.4rem]">
+                    <h3 className="font-display mt-4 text-3xl leading-[1.05] font-semibold tracking-tight text-on-dark sm:text-[2.4rem]">
                       {c.project.title}
                     </h3>
-                    <p className={`mt-2 text-sm font-semibold ${dark ? "text-sky" : "text-accent"}`}>
+                    <p className="mt-2 text-sm font-semibold text-accent">
                       {c.category}
                     </p>
-                    <p
-                      className={`mt-4 text-[15px] leading-relaxed ${
-                        dark ? "text-white/65" : "text-muted"
-                      }`}
-                    >
+                    <p className="mt-4 text-[15px] leading-relaxed text-muted-dark">
                       {c.blurb}
                     </p>
 
@@ -130,11 +121,7 @@ export default function WorkStack({ cards }: { cards: WorkCard[] }) {
                       {c.stack.slice(0, 4).map((t) => (
                         <span
                           key={t}
-                          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium ${
-                            dark
-                              ? "border-white/15 text-white/70"
-                              : "border-line bg-paper text-muted"
-                          }`}
+                          className="rounded-md border border-dark-line bg-dark px-2.5 py-1 text-[11px] font-medium text-muted-dark"
                         >
                           {t}
                         </span>
@@ -144,18 +131,10 @@ export default function WorkStack({ cards }: { cards: WorkCard[] }) {
 
                   <Link
                     href={`/projects/${c.project.slug}`}
-                    className={`group inline-flex items-center gap-3 text-sm font-semibold ${
-                      dark ? "text-white hover:text-sky" : "text-ink hover:text-accent"
-                    } transition-colors`}
+                    className="group inline-flex items-center gap-3 text-sm font-semibold text-on-dark transition-colors hover:text-accent"
                   >
                     View Case Study
-                    <span
-                      className={`grid h-9 w-9 place-items-center rounded-full border transition group-hover:translate-x-1 ${
-                        dark
-                          ? "border-white/20 group-hover:border-sky"
-                          : "border-line group-hover:border-accent"
-                      }`}
-                    >
+                    <span className="grid h-9 w-9 place-items-center rounded-full border border-dark-line transition group-hover:translate-x-1 group-hover:border-accent group-hover:bg-soft-dark">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </Link>

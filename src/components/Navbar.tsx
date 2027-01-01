@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import Logo from "./Logo";
+import { InfragleLogo } from "./InfragleLogo";
 import { navLinks } from "@/lib/site";
 
 export default function Navbar() {
@@ -33,8 +33,10 @@ export default function Navbar() {
     setOpen(false);
   }, [pathname]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => {
+    if (href.startsWith("/#")) return false;
+    return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header
@@ -46,7 +48,7 @@ export default function Navbar() {
     >
       <nav className="container-x flex h-[72px] items-center justify-between gap-4">
         <Link href="/" aria-label="Infragle home" onClick={() => setOpen(false)} className="shrink-0">
-          <Logo tone={solid ? "light" : "dark"} />
+          <InfragleLogo variant="light" />
         </Link>
 
         <ul className="nav-links items-center gap-8">
@@ -54,7 +56,7 @@ export default function Navbar() {
             <li key={l.href}>
               <Link
                 href={l.href}
-                className={`nav-item ${solid ? "" : "nav-item-dark"}`}
+                className="nav-item"
                 data-active={isActive(l.href)}
               >
                 {l.label}
@@ -66,11 +68,7 @@ export default function Navbar() {
         <div className="flex shrink-0 items-center gap-3">
           <Link
             href="/contact"
-            className={`group hidden items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold transition sm:inline-flex ${
-              solid
-                ? "bg-charcoal text-white hover:bg-accent"
-                : "bg-white text-navy hover:bg-soft"
-            }`}
+            className="group hidden items-center gap-1.5 rounded-lg bg-charcoal px-4 py-2.5 text-sm font-semibold text-on-dark transition hover:bg-accent sm:inline-flex"
           >
             Start a Project
             <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -80,11 +78,7 @@ export default function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className={`nav-burger h-10 w-10 place-items-center rounded-lg border ${
-              solid
-                ? "border-line bg-white text-ink"
-                : "border-white/20 bg-white/10 text-white"
-            }`}
+            className="nav-burger h-10 w-10 place-items-center rounded-lg border border-line bg-card text-ink"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

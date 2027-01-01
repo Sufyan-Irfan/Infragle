@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
-import Logo from "./Logo";
+import { InfragleLogo } from "./InfragleLogo";
 import { navLinks, services, site } from "@/lib/site";
 
 function LinkedInIcon() {
@@ -21,34 +21,34 @@ function InstagramIcon() {
 
 export default function Footer() {
   return (
-    <footer className="dark-section">
+    <footer className="dark-section border-t border-dark-line">
       <div className="container-x pt-16 pb-8 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.5fr_0.8fr_1fr_1.2fr]">
           <div>
             <Link href="/" aria-label="Infragle home" className="inline-block">
-              <Logo tone="dark" />
+              <InfragleLogo variant="dark" />
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-dark">
               A digital product and development studio. We design and build websites,
               custom software and AI-powered solutions for businesses and startups.
             </p>
-            <p className="font-display mt-5 text-xs font-semibold tracking-[0.2em] text-white/40 uppercase">
+            <p className="font-display mt-5 text-xs font-semibold tracking-[0.2em] text-muted-dark/75 uppercase">
               Ideas to impact.
             </p>
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold tracking-[0.16em] text-white/40 uppercase">Company</h4>
+            <h4 className="text-xs font-semibold tracking-[0.16em] text-muted-dark uppercase">Company</h4>
             <ul className="mt-4 space-y-2.5">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-white/70 transition hover:text-white">
+                  <Link href={l.href} className="text-sm text-on-dark/80 transition hover:text-on-dark">
                     {l.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/pricing" className="text-sm text-white/70 transition hover:text-white">
+                <Link href="/pricing" className="text-sm text-on-dark/80 transition hover:text-on-dark">
                   Pricing
                 </Link>
               </li>
@@ -56,13 +56,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold tracking-[0.16em] text-white/40 uppercase">Services</h4>
+            <h4 className="text-xs font-semibold tracking-[0.16em] text-muted-dark uppercase">Services</h4>
             <ul className="mt-4 space-y-2.5">
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}`}
-                    className="text-sm text-white/70 transition hover:text-white"
+                    className="text-sm text-on-dark/80 transition hover:text-on-dark"
                   >
                     {s.title}
                   </Link>
@@ -72,14 +72,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold tracking-[0.16em] text-white/40 uppercase">Get in touch</h4>
+            <h4 className="text-xs font-semibold tracking-[0.16em] text-muted-dark uppercase">Get in touch</h4>
             <a
               href={`mailto:${site.email}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-white transition hover:text-[#9fc2de]"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-on-dark transition hover:text-accent"
             >
-              <Mail className="h-4 w-4 text-[#9fc2de]" /> {site.email}
+              <Mail className="h-4 w-4 text-accent" /> {site.email}
             </a>
-            <p className="mt-3 text-sm leading-relaxed text-white/55">
+            <p className="mt-3 text-sm leading-relaxed text-muted-dark">
               Tell us what you are working on. We reply within one business day.
             </p>
             <div className="mt-5 flex gap-2">
@@ -88,7 +88,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Infragle on LinkedIn"
-                className="grid h-10 w-10 place-items-center rounded-lg border border-white/15 text-white/70 transition hover:border-white/40 hover:text-white"
+                className="grid h-10 w-10 place-items-center rounded-lg border border-dark-line bg-dark-card text-muted-dark transition hover:border-accent hover:text-on-dark"
               >
                 <LinkedInIcon />
               </a>
@@ -97,22 +97,22 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Infragle on Instagram"
-                className="grid h-10 w-10 place-items-center rounded-lg border border-white/15 text-white/70 transition hover:border-white/40 hover:text-white"
+                className="grid h-10 w-10 place-items-center rounded-lg border border-dark-line bg-dark-card text-muted-dark transition hover:border-accent hover:text-on-dark"
               >
                 <InstagramIcon />
               </a>
             </div>
             <Link
               href="/contact"
-              className="group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition hover:text-[#9fc2de]"
+              className="group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-on-dark transition hover:text-accent"
             >
               Start a Project
-              <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4 text-accent transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-dark-line pt-6 text-xs text-muted-dark sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Infragle. All rights reserved.</p>
           <p>Digital product &amp; development studio · Karachi, Pakistan</p>
         </div>

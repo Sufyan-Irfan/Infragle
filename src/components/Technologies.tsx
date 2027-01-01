@@ -1,92 +1,162 @@
-import { Sparkles, Webhook, type LucideIcon } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { Bot, Database, Layers, Server, type LucideIcon } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { techCategories } from "@/lib/site";
 
-const genericIcons: Record<"rest" | "ai", LucideIcon> = {
-  rest: Webhook,
-  ai: Sparkles,
+type StackGroup = {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: LucideIcon;
+  tools: string[];
 };
 
-type TechItem = { name: string; logo?: string; icon?: "rest" | "ai" };
-
-function TechTile({ item }: { item: TechItem }) {
-  const GenericIcon = item.icon ? genericIcons[item.icon] : null;
-  return (
-    <li className="group flex w-[104px] flex-col items-center justify-center gap-2.5 rounded-xl border border-line bg-white px-3 py-4 text-center transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_36px_-24px_rgba(57,120,213,0.6)] sm:w-[116px]">
-      <span className="grid h-9 w-9 place-items-center">
-        {item.logo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={item.logo}
-            alt={`${item.name} logo`}
-            width={36}
-            height={36}
-            loading="lazy"
-            className="h-9 w-9 object-contain transition duration-300 group-hover:scale-110"
-          />
-        ) : (
-          GenericIcon && (
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-soft text-accent transition duration-300 group-hover:scale-110">
-              <GenericIcon className="h-5 w-5" />
-            </span>
-          )
-        )}
-      </span>
-      <span className="text-xs leading-tight font-medium text-muted transition-colors group-hover:text-ink">
-        {item.name}
-      </span>
-    </li>
-  );
-}
+const stackGroups: StackGroup[] = [
+  {
+    id: "frontend",
+    title: "Frontend & Mobile",
+    subtitle: "High-speed interfaces and cross-platform native apps.",
+    icon: Layers,
+    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "React Native", "Flutter"],
+  },
+  {
+    id: "backend",
+    title: "Backend & Cloud",
+    subtitle: "Resilient APIs, microservices, and cloud infrastructure.",
+    icon: Server,
+    tools: ["Node.js", "Python", "FastAPI", "AWS", "Azure", "Docker"],
+  },
+  {
+    id: "data",
+    title: "Data & Pipelines",
+    subtitle: "Modern warehousing, analytics, and automated data flows.",
+    icon: Database,
+    tools: ["PostgreSQL", "Snowflake", "Microsoft Fabric", "ETL/ELT Pipelines"],
+  },
+  {
+    id: "ai",
+    title: "AI & Agents",
+    subtitle: "Autonomous workflows, retrieval pipelines, and LLM systems.",
+    icon: Bot,
+    tools: ["OpenAI / Gemini APIs", "LangChain", "n8n", "Vector Databases"],
+  },
+];
 
 export default function Technologies() {
+  const [selected, setSelected] = useState<string>("all");
+
+  const visibleGroups =
+    selected === "all" ? stackGroups : stackGroups.filter((g) => g.id === selected);
+
   return (
-    <section id="technology" className="border-t border-line bg-white py-20 sm:py-28">
-      <div className="container-x">
+    <section
+      id="technology"
+      className="dark-section relative overflow-hidden border-t border-dark-line py-20 sm:py-28"
+    >
+      <div className="hero-grid-dark pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_80%_10%,#000_10%,transparent_75%)]" />
+
+      <div className="container-x relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
             <SectionHeading
-              eyebrow="06 — Technology Stack"
+              dark
+              eyebrow="05 — Enterprise Stack"
               title={
                 <>
-                  The right tools for the <span className="text-accent">right solution.</span>
+                  Production-grade tools for{" "}
+                  <span className="text-accent">scalable systems.</span>
                 </>
               }
-              description="We choose proven tools that fit your product and stay easy to maintain."
+              description="Modern frameworks, cloud infrastructure, data platforms, and AI tooling selected for reliability and long-term maintainability."
             />
           </Reveal>
-          <Reveal delay={100}>
-            <p className="max-w-xs text-sm leading-relaxed text-muted">
-              Every tool on this list is something we use in real projects, not a
-              list of buzzwords.
-            </p>
-          </Reveal>
+
+          {/* Filter pills */}
+          <div
+            className="flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Filter technology stack"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selected === "all"}
+              onClick={() => setSelected("all")}
+              className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                selected === "all"
+                  ? "border-accent bg-accent text-white"
+                  : "border-dark-line bg-dark-card text-muted-dark hover:border-accent/50 hover:text-on-dark"
+              }`}
+            >
+              All
+            </button>
+            {stackGroups.map((g) => {
+              const active = selected === g.id;
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelected(g.id)}
+                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                    active
+                      ? "border-accent bg-accent text-white"
+                      : "border-dark-line bg-dark-card text-muted-dark hover:border-accent/50 hover:text-on-dark"
+                  }`}
+                >
+                  {g.title}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="mt-14 border-t border-line">
-          {techCategories.map((cat, i) => (
-            <Reveal
-              key={cat.title}
-              delay={i * 60}
-              className="grid gap-5 border-b border-line py-7 md:grid-cols-[220px_1fr] md:gap-8"
-            >
-              <div className="flex items-start gap-3 md:flex-col md:gap-1.5">
-                <span className="font-display text-xs font-semibold tracking-[0.16em] text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="font-display text-base font-semibold tracking-tight text-ink sm:text-lg">
-                  {cat.title}
-                </h3>
-              </div>
+        {/* 4-Category Enterprise Grid */}
+        <div
+          className={`mt-12 grid gap-5 ${
+            visibleGroups.length === 1 ? "grid-cols-1 max-w-2xl" : "md:grid-cols-2"
+          }`}
+        >
+          {visibleGroups.map((group, i) => {
+            const Icon = group.icon;
+            return (
+              <div
+                key={group.id}
+                className="group rounded-2xl border border-dark-line bg-dark-card p-6 transition-colors duration-300 hover:border-accent/50 sm:p-7"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-soft-dark text-accent">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold tracking-tight text-on-dark">
+                        {group.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-muted-dark">{group.subtitle}</p>
+                    </div>
+                  </div>
+                  <span className="font-display text-xs font-semibold tracking-[0.16em] text-muted-dark/60">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
 
-              <ul className="flex flex-wrap gap-3">
-                {cat.items.map((item) => (
-                  <TechTile key={item.name} item={item as TechItem} />
-                ))}
-              </ul>
-            </Reveal>
-          ))}
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {group.tools.map((tool) => (
+                    <li
+                      key={tool}
+                      className="rounded-lg border border-dark-line bg-charcoal px-3 py-1.5 text-xs font-medium text-on-dark/90 transition-colors group-hover:border-dark-line/80 hover:border-accent/60 hover:text-on-dark"
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

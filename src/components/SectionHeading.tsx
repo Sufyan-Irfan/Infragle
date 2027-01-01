@@ -21,7 +21,7 @@ export default function SectionHeading({
       </span>
       <h2
         className={`font-display mt-5 text-[2rem] leading-[1.08] font-semibold sm:text-[2.6rem] lg:text-[3rem] ${
-          dark ? "text-white" : "text-ink"
+          dark ? "text-on-dark" : "text-ink"
         }`}
       >
         {title}
@@ -29,7 +29,7 @@ export default function SectionHeading({
       {description && (
         <p
           className={`mt-5 text-base leading-relaxed sm:text-[17px] ${
-            dark ? "text-white/65" : "text-muted"
+            dark ? "text-muted-dark" : "text-muted"
           } ${centered ? "mx-auto" : ""}`}
         >
           {description}
